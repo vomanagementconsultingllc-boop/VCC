@@ -106,6 +106,10 @@ function buyerEmail({ tiers, name, delivery }) {
   const items = itemsFor(tiers, delivery);
   const missing = items.filter((i) => !i.url).map((i) => i.name);
   const what = productName(tiers);
+  // With no file links yet, don't promise folders: just say when the files come.
+  const intro = missing.length === items.length
+    ? 'Your files and setup guide will be at this email within 24 hours.'
+    : 'Each folder has the Claude skill files and a setup guide. Start with the setup guide. Save this email: the folders get updated when I improve the systems.';
   const subject = missing.length === items.length ? `Thanks for getting ${what}` : `Your ${tiers[0] === 'full' ? 'GBN AI' : what} files`;
 
   const rows = items.map((i) => {
@@ -130,7 +134,7 @@ function buyerEmail({ tiers, name, delivery }) {
   <tr><td>
     <p style="margin:0 0 16px;font:16px/1.6 ${FONT};color:#1a1a1a">${esc(hey)}</p>
     <h1 style="margin:0 0 12px;font:800 28px/1.15 ${FONT};letter-spacing:-.02em;color:#0a0a0a">Thanks for getting ${esc(tiers[0] === 'full' ? 'GBN AI' : what)}.</h1>
-    <p style="margin:0 0 4px;font:16px/1.6 ${FONT};color:#1a1a1a">Each folder has the Claude skill files and a setup guide. Start with the setup guide. Save this email: the folders get updated when I improve the systems.</p>
+    <p style="margin:0 0 4px;font:16px/1.6 ${FONT};color:#1a1a1a">${esc(intro)}</p>
   </td></tr>
   ${rows}
   <tr><td style="padding:28px 0 0">
@@ -149,7 +153,7 @@ function buyerEmail({ tiers, name, delivery }) {
     hey,
     '',
     `Thanks for getting ${tiers[0] === 'full' ? 'GBN AI' : what}.`,
-    'Each folder has the Claude skill files and a setup guide. Start with the setup guide. Save this email: the folders get updated when I improve the systems.',
+    intro,
     '',
     ...items.flatMap((i) => [i.name.toUpperCase(), i.url || "I'm putting this together by hand. You'll get it at this email within 24 hours.", '']),
     'Stuck on a step? Ask me in #ask-nathan on my Discord, or just reply to this email.',
