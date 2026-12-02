@@ -73,6 +73,14 @@
   .reels figure { margin: 0; flex: 0 0 auto; }
   .reels video { display: block; width: 180px; height: 320px; object-fit: cover; border-radius: 16px; background: #111; }
   .reels figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+  .dms { position: relative; overflow: hidden; margin-top: 22px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .dms .track, .dms .dup { display: flex; gap: 14px; width: max-content; align-items: center; }
+  .dms .track { animation: reels 70s linear infinite; }
+  .dms:hover .track, .dms:focus-within .track { animation-play-state: paused; }
+  .dms figure { margin: 0; flex: 0 0 auto; }
+  .dms img { display: block; width: 360px; height: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); }
+  @media (max-width: 720px) { .dms img { width: 280px; } }
+  @media (prefers-reduced-motion: reduce) { .dms { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .dms .track { animation: none; } .dms .dup { display: none; } }
   @keyframes reels { to { transform: translateX(calc(-50% - 7px)); } }
   @media (prefers-reduced-motion: reduce) { .reels { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .reels .track { animation: none; } }
   /* AI slop vs my editor */
@@ -285,6 +293,38 @@
         <li><b>PB Launch</b>Editing style</li>
       </ul>
       <p class="fine">Style references only. These creators are not affiliated with this product and have not endorsed it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">In my DMs</p>
+      <h2>People keep asking me for this.</h2>
+      <p class="lead">Real messages from my Instagram. Names and photos are blurred.</p>
+    </div>
+    <div class="dms" tabindex="0" aria-label="Instagram DMs asking for the editor">
+      <div class="track">
+          <figure><img src="dms/dm-1.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking for the editor bots because they would make life so much easier"></figure>
+          <figure><img src="dms/dm-2.jpg" width="660" loading="lazy" decoding="async" alt="A DM from a YouTuber asking how to edit videos with Claude because editing has been hard"></figure>
+          <figure><img src="dms/dm-3.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking how to set up Claude to edit, and asking to be mentored"></figure>
+          <figure><img src="dms/dm-4.jpg" width="660" loading="lazy" decoding="async" alt="A DM from someone new to AI asking for a small guide to the tools"></figure>
+          <figure><img src="dms/dm-5.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking for the editing prompt"></figure>
+          <figure><img src="dms/dm-6.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking how the marketing team was built"></figure>
+          <figure><img src="dms/dm-7.jpg" width="660" loading="lazy" decoding="async" alt="A DM saying they are interested in working together"></figure>
+          <figure><img src="dms/dm-8.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking for tips on figuring out Claude"></figure>
+          <figure><img src="dms/dm-9.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking what was used to edit the videos"></figure>
+        <div class="dup" aria-hidden="true">
+          <figure><img src="dms/dm-1.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-2.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-3.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-4.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-5.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-6.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-7.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-8.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-9.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+        </div>
+      </div>
     </div>
   </section>
 
