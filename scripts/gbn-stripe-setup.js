@@ -7,7 +7,7 @@
 //   - The checkout step (/ai/checkout/) offers the other 3 as add-ons. Their
 //     regular price is $197 each. For the first hour after someone opens
 //     checkout they're $37 / $37 / $69; after that hour they're $197.
-//   - Adding any of them offers GBN AI (all 4 + bonus video + private Discord)
+//   - Adding any of them offers GBN AI (all 4 + the studio agent that runs them together)
 //     for $179. A cart at or over $179 is always pointed to GBN AI first.
 //   - GBN AI goes to $997 on Dec 31 (the checkout page counts down to it).
 // So there is one payment link per cart the checkout page can send people to.
@@ -26,7 +26,7 @@ const SITE = 'https://vocreativeco.com';
 
 const TIERS = {
   editor: { name: 'AI Video Editor', price: 9700,
-    description: 'Claude video editors for every style: quick cut, full edit, dead-space cut, green screen and news. It storyboards first, then hands you a finished vertical video.' },
+    description: 'A Claude video editor that turns your raw video into a finished vertical video in your brand. Five formats: yapping, green screen collage, split screen, educational and tier list, plus a bonus voice-over format. It storyboards first, then renders.' },
   researcher: { name: 'Viral Video Researcher', price: 3700, regular: 19700,
     description: 'A Claude research agent that finds short-form videos blowing up in your niche, breaks down why they worked, and turns them into ready-to-film ideas with hooks.' },
   social: { name: 'Social Media Manager', price: 3700, regular: 19700,
@@ -34,7 +34,7 @@ const TIERS = {
   outreach: { name: 'AI Outreach System', price: 6900, regular: 19700,
     description: 'A Claude outreach system that builds your lead list, scores every lead, writes personal first messages in your voice and tracks each follow-up in one sheet.' },
   full: { name: 'GBN AI: the full Claude team', price: 17900,
-    description: 'All 4 systems: the AI Video Editor, Viral Video Researcher, Social Media Manager and AI Outreach System. Plus a bonus video on making content that goes viral, and the private GBN AI Discord.' },
+    description: 'All 4 systems: the AI Video Editor, Viral Video Researcher, Social Media Manager and AI Outreach System. Plus one studio agent that runs all 4 together.' },
 };
 
 // The carts /ai/checkout/ can send people to. Keys are the link's gbn_key.
@@ -78,7 +78,7 @@ function savingsText(cart) {
     ? `A quality editor charges ${money(EDITOR_PER_VIDEO)} a video (${money(editor)} to post every day for ${DAYS} days), and a social media manager costs ${money(SMM_30_DAYS)}. That's ${money(editor + SMM_30_DAYS)}.`
     : `A quality editor charges ${money(EDITOR_PER_VIDEO)} a video, so posting every day for ${DAYS} days costs ${money(editor)}.`;
   const saved = (hasSmm ? editor + SMM_30_DAYS : editor) - total;
-  const extra = cart[0] === 'full' ? ' You also get the bonus video and the private GBN AI Discord. GBN AI goes to $997 on Dec 31.' : '';
+  const extra = cart[0] === 'full' ? ' You also get the studio agent that runs all 4 together. GBN AI goes to $997 on Dec 31.' : '';
   return `${instead} You pay ${money(total)} once, so you save ${money(saved)} in the first ${DAYS} days.${extra} All sales are final, no refunds. Needs your own paid Claude plan.`;
 }
 
