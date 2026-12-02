@@ -78,8 +78,8 @@
   .dms .track { animation: reels 70s linear infinite; }
   .dms:hover .track, .dms:focus-within .track { animation-play-state: paused; }
   .dms figure { margin: 0; flex: 0 0 auto; }
-  .dms img { display: block; width: 360px; height: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); }
-  @media (max-width: 720px) { .dms img { width: 280px; } }
+  .dms img { display: block; width: calc(var(--w) * .4px); height: auto; border-radius: 18px; border: 1px solid rgba(0,0,0,.1); }
+  @media (max-width: 720px) { .dms img { width: calc(var(--w) * .31px); } }
   @media (prefers-reduced-motion: reduce) { .dms { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .dms .track { animation: none; } .dms .dup { display: none; } }
   @keyframes reels { to { transform: translateX(calc(-50% - 7px)); } }
   @media (prefers-reduced-motion: reduce) { .reels { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .reels .track { animation: none; } }
@@ -304,25 +304,25 @@
     </div>
     <div class="dms" tabindex="0" aria-label="Instagram DMs asking for the editor">
       <div class="track">
-          <figure><img src="dms/dm-1.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking for the editor bots because they would make life so much easier"></figure>
-          <figure><img src="dms/dm-2.jpg" width="660" loading="lazy" decoding="async" alt="A DM from a YouTuber asking how to edit videos with Claude because editing has been hard"></figure>
-          <figure><img src="dms/dm-3.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking how to set up Claude to edit, and asking to be mentored"></figure>
-          <figure><img src="dms/dm-4.jpg" width="660" loading="lazy" decoding="async" alt="A DM from someone new to AI asking for a small guide to the tools"></figure>
-          <figure><img src="dms/dm-5.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking for the editing prompt"></figure>
-          <figure><img src="dms/dm-6.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking how the marketing team was built"></figure>
-          <figure><img src="dms/dm-7.jpg" width="660" loading="lazy" decoding="async" alt="A DM saying they are interested in working together"></figure>
-          <figure><img src="dms/dm-8.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking for tips on figuring out Claude"></figure>
-          <figure><img src="dms/dm-9.jpg" width="660" loading="lazy" decoding="async" alt="A DM asking what was used to edit the videos"></figure>
+          <figure><img src="dms/dm-1.jpg" width="840" height="238" style="--w:1128" loading="lazy" decoding="async" alt="A DM asking for the editor bots because they would make life so much easier"></figure>
+          <figure><img src="dms/dm-2.jpg" width="840" height="240" style="--w:1140" loading="lazy" decoding="async" alt="A DM from a YouTuber asking how to edit videos with Claude because editing has been hard"></figure>
+          <figure><img src="dms/dm-3.jpg" width="840" height="308" style="--w:1013" loading="lazy" decoding="async" alt="A DM asking how to set up Claude to edit, and asking to be mentored"></figure>
+          <figure><img src="dms/dm-4.jpg" width="840" height="284" style="--w:1122" loading="lazy" decoding="async" alt="A DM from someone new to AI asking for a small guide to the tools"></figure>
+          <figure><img src="dms/dm-5.jpg" width="840" height="248" style="--w:1029" loading="lazy" decoding="async" alt="A DM asking for the editing prompt"></figure>
+          <figure><img src="dms/dm-6.jpg" width="840" height="207" style="--w:990" loading="lazy" decoding="async" alt="A DM asking how the marketing team was built"></figure>
+          <figure><img src="dms/dm-7.jpg" width="840" height="277" style="--w:1044" loading="lazy" decoding="async" alt="A DM saying they are interested in working together"></figure>
+          <figure><img src="dms/dm-8.jpg" width="840" height="207" style="--w:1116" loading="lazy" decoding="async" alt="A DM asking for tips on figuring out Claude"></figure>
+          <figure><img src="dms/dm-9.jpg" width="840" height="174" style="--w:1050" loading="lazy" decoding="async" alt="A DM asking what was used to edit the videos"></figure>
         <div class="dup" aria-hidden="true">
-          <figure><img src="dms/dm-1.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-2.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-3.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-4.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-5.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-6.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-7.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-8.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-9.jpg" width="660" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-1.jpg" width="840" height="238" style="--w:1128" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-2.jpg" width="840" height="240" style="--w:1140" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-3.jpg" width="840" height="308" style="--w:1013" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-4.jpg" width="840" height="284" style="--w:1122" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-5.jpg" width="840" height="248" style="--w:1029" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-6.jpg" width="840" height="207" style="--w:990" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-7.jpg" width="840" height="277" style="--w:1044" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-8.jpg" width="840" height="207" style="--w:1116" loading="lazy" decoding="async" alt=""></figure>
+          <figure><img src="dms/dm-9.jpg" width="840" height="174" style="--w:1050" loading="lazy" decoding="async" alt=""></figure>
         </div>
       </div>
     </div>
