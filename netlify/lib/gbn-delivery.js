@@ -41,6 +41,7 @@ const PAYMENT_LINKS = {
   plink_1UekwhQQ9MdDPoingKXDiCaA: ['editor', 'outreach'],
   plink_1UekwiQQ9MdDPoin2UHnIPqq: ['editor', 'researcher', 'social'],
   plink_1UekwjQQ9MdDPoinwPmz34xE: ['full'],
+  plink_1Ui7OnQQ9MdDPoinYxOr9quF: ['full'], // replacement full link (Dec 2), old one above kept for past orders
   // after the 1-hour window: add-ons at $197
   plink_1UelDTQQ9MdDPointH76IG6R: ['editor', 'researcher'],
   plink_1UelDUQQ9MdDPoinYVzbnJQ5: ['editor', 'social'],
