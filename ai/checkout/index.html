@@ -139,15 +139,17 @@
         <div class="item base">
           <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 6.2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
           <div class="txt">
-            <h3>AI Video Editor</h3>
-            <p>Turns your raw video into a finished one.</p>
+            <h3 id="base-name">AI Video Editor</h3>
+            <p id="base-text">Turns your raw video into a finished one.</p>
           </div>
           <div class="px"><b>$97</b></div>
         </div>
       </div>
 
-      <p class="sub">Add to your order</p>
-      <div class="box" id="addons"></div>
+      <div id="addon-area">
+        <p class="sub">Add to your order</p>
+        <div class="box" id="addons"></div>
+      </div>
     </div>
 
     <aside class="side">
@@ -168,7 +170,7 @@
         <!-- They added nothing: the deadline -->
         <p class="deadline" id="deadline">These launch prices end <b>Dec 30</b>.</p>
 
-        <div class="chart" aria-live="polite">
+        <div class="chart" id="chart" aria-live="polite">
           <h3>How much you’re saving on average</h3>
           <div class="row-l"><span>A quality editor<small>$50 a video, posting every day for 30 days</small></span><span id="editor-cost">$1,500</span></div>
           <div class="track"><div class="fill them" id="bar-editor"></div></div>
@@ -254,8 +256,21 @@
     'editor+researcher@197+social@197': 'https://buy.stripe.com/aFaaEZ4Sdcs8b9Hg2Y9fW0M',
     'editor+researcher@197+outreach@197': 'https://buy.stripe.com/00w5kFesNbo46Tr8Aw9fW0N',
     'editor+social@197+outreach@197': 'https://buy.stripe.com/cNidRbgAV2Ry6TraIE9fW0O',
-    'editor+researcher@197+social@197+outreach@197': 'https://buy.stripe.com/7sYcN7esNcs8fpX1849fW0P'
+    'editor+researcher@197+social@197+outreach@197': 'https://buy.stripe.com/7sYcN7esNcs8fpX1849fW0P',
+    // One system on its own for $97 (from the sales page "start with a different one" links).
+    // Fill in from `node scripts/gbn-stripe-setup.js solo`. Empty means not for sale yet.
+    'researcher@97': '',
+    'social@97': '',
+    'outreach@97': ''
   };
+  // ?pick=researcher|social|outreach: buy that one system for $97 instead of the editor.
+  var SOLO = {
+    researcher: { name: 'Viral Video Researcher', text: 'Tells you what to post.' },
+    social: { name: 'Social Media Manager', text: 'Plans your posts and tells you what’s working.' },
+    outreach: { name: 'AI Outreach System', text: 'Finds leads and messages them for you.' }
+  };
+  var pick = new URLSearchParams(location.search).get('pick') || '';
+  if (!Object.prototype.hasOwnProperty.call(SOLO, pick)) pick = '';
   var VALUE = EDITOR_PRICE + REGULAR * ADDONS.length; // $688
 
   var $ = function (id) { return document.getElementById(id); };
@@ -445,8 +460,9 @@
   // Popup 2: they click continue with nothing added. Offer GBN AI; "No thanks"
   // goes on to pay for the editor.
   $('go').addEventListener('click', function (e) {
-    if (selected().length) return; // with add-ons, the button already offers GBN AI
+    if (!pick && selected().length) return; // with add-ons, the button already offers GBN AI
     e.preventDefault();
+    if (pick && !LINKS[pick + '@97']) return; // not for sale yet
     var more = GBN - EDITOR_PRICE;
     $('m-gbn-title').textContent = 'Get your whole marketing team for ' + money(more) + ' more.';
     $('m-gbn-value').textContent = money(VALUE) + ' value';
@@ -455,9 +471,25 @@
     $('m-gbn-yes').textContent = 'Get all 4 for ' + money(more) + ' more';
     $('m-gbn-yes').href = withSrc(LINKS.full);
     $('m-gbn-no').textContent = 'No thanks, continue with ' + money(EDITOR_PRICE);
-    $('m-gbn-no').href = withSrc(LINKS.editor);
+    $('m-gbn-no').href = withSrc(pick ? LINKS[pick + '@97'] : LINKS.editor);
     openModal('m-gbn');
   });
+
+  if (pick) {
+    // One system on its own: same $97, no add-on list. Continue still offers GBN AI first.
+    $('base-name').textContent = SOLO[pick].name;
+    $('base-text').textContent = SOLO[pick].text;
+    $('addon-area').hidden = true;
+    $('chart').hidden = true;
+    $('bar').hidden = true;
+    $('deadline').hidden = true;
+    $('upsell').hidden = true;
+    $('total').textContent = money(EDITOR_PRICE);
+    var ready = !!LINKS[pick + '@97'];
+    $('go').textContent = ready ? 'Continue to payment: ' + money(EDITOR_PRICE) : 'Not available yet';
+    if (!ready) { $('go').setAttribute('aria-disabled', 'true'); $('go').style.opacity = '.5'; }
+    return;
+  }
 
   $('addons').addEventListener('change', render);
   drawPrices();

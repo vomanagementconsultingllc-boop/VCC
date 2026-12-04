@@ -10,13 +10,19 @@
 //   - Adding any of them offers GBN AI (all 4 + the studio agent that runs them together)
 //     for $179. A cart at or over $179 is always pointed to GBN AI first.
 //   - GBN AI goes to $997 on Dec 31 (the checkout page counts down to it).
+//   - Dec 4 (Nathan): the $97 entry buy can be any one system, not just the editor.
+//     The sales page links to /ai/checkout/?pick=outreach (or researcher, social),
+//     which sells that one system for $97. Everything else stays the same.
 // So there is one payment link per cart the checkout page can send people to.
-// A cart item "researcher@197" means the add-on at its regular price.
+// A cart item "researcher@197" means the add-on at its regular price, and
+// "researcher@97" means that system on its own as the $97 entry buy.
 //
 //   node scripts/gbn-stripe-setup.js            create/find everything, retire old links and prices, print ids
 //   node scripts/gbn-stripe-setup.js activate   switch the current links on
 //   node scripts/gbn-stripe-setup.js deactivate switch the current links off
 //   node scripts/gbn-stripe-setup.js savings    print the checkout text for each cart
+//   node scripts/gbn-stripe-setup.js solo       only create/find the 3 one-system $97 links
+//                                               (switched off), touching nothing else
 //
 // In Claude cloud sessions the proxy fills in the Stripe key:
 //   STRIPE_KEY=proxy-injected NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node scripts/gbn-stripe-setup.js
@@ -54,11 +60,18 @@ const CARTS = [
   ['editor', 'researcher@197', 'outreach@197'],
   ['editor', 'social@197', 'outreach@197'],
   ['editor', 'researcher@197', 'social@197', 'outreach@197'],
+  // one system on its own, $97 (the entry buy)
+  ['researcher@97'],
+  ['social@97'],
+  ['outreach@97'],
 ];
+const SOLO_PRICE = 9700;
 const base = (item) => item.split('@')[0];
-const itemPrice = (item) => (item.endsWith('@197') ? TIERS[base(item)].regular : TIERS[item].price);
+const itemPrice = (item) => (item.endsWith('@197') ? TIERS[base(item)].regular
+  : item.endsWith('@97') ? SOLO_PRICE : TIERS[item].price);
 const cartKey = (cart) => cart.join('+');
 const cartTotal = (cart) => cart.reduce((n, k) => n + itemPrice(k), 0);
+const isSolo = (cart) => cart.length === 1 && cart[0].endsWith('@97');
 
 // What you'd pay instead in the first 30 days (Nathan's numbers, Nov 23, 2026):
 // a quality editor charges $50 a video ($1,500 for 30 daily videos), and a
@@ -71,6 +84,9 @@ const money = (n) => `$${n.toLocaleString('en-US')}`;
 
 // Savings = what they'd pay instead, minus what they pay us.
 function savingsText(cart) {
+  if (isSolo(cart)) {
+    return `${TIERS[base(cart[0])].name} on its own, $97 once. All sales are final, no refunds. Needs your own paid Claude plan.`;
+  }
   const editor = EDITOR_PER_VIDEO * DAYS;
   const total = cartTotal(cart) / 100;
   const hasSmm = cart[0] === 'full' || cart.map(base).includes('social');
@@ -114,7 +130,7 @@ async function listAll(p) {
 }
 const isCurrent = (l) => CARTS.some((c) => l.metadata.gbn_key === cartKey(c) && l.metadata.amount === String(cartTotal(c)));
 
-async function setup() {
+async function setup(onlySolo = false) {
   const products = (await listAll('/products?active=true')).filter((p) => p.metadata && p.metadata.gbn_key);
   const prices = (await listAll('/prices?active=true')).filter((p) => p.metadata && p.metadata.gbn_key);
   const links = (await listAll('/payment_links')).filter((l) => l.metadata && l.metadata.gbn_key);
@@ -141,7 +157,7 @@ async function setup() {
         name: t.name, description: t.description, type: 'service',
         metadata: { gbn_key: key, brand: 'GBN AI', created_by: 'vocreativeco.com' },
       }, `gbn-product-${key}`);
-    } else if (product.name !== t.name || product.description !== t.description) {
+    } else if (!onlySolo && (product.name !== t.name || product.description !== t.description)) {
       product = await stripe('POST', `/products/${product.id}`, { name: t.name, description: t.description });
     }
     priceOf[key] = (await findOrCreatePrice(product, key, t.price, `${t.name} ($${t.price / 100})`)).id;
@@ -149,10 +165,12 @@ async function setup() {
     if (t.regular) {
       priceOf[`${key}@197`] = (await findOrCreatePrice(product, key, t.regular, `${t.name} ($${t.regular / 100}, regular)`)).id;
       out.products[key].regular = { price: priceOf[`${key}@197`], amount: t.regular / 100 };
+      priceOf[`${key}@97`] = (await findOrCreatePrice(product, key, SOLO_PRICE, `${t.name} ($${SOLO_PRICE / 100}, on its own)`)).id;
+      out.products[key].solo = { price: priceOf[`${key}@97`], amount: SOLO_PRICE / 100 };
     }
   }
 
-  for (const cart of CARTS) {
+  for (const cart of CARTS.filter((c) => !onlySolo || isSolo(c))) {
     const key = cartKey(cart);
     const amount = cartTotal(cart);
     const message = savingsText(cart);
@@ -178,7 +196,8 @@ async function setup() {
     out.carts[key] = { id: link.id, url: link.url, active: link.active, amount: amount / 100, tiers };
   }
 
-  // Earlier price lists: links off, prices archived.
+  // Earlier price lists: links off, prices archived. ("solo" never retires anything.)
+  if (onlySolo) { console.log(JSON.stringify(out, null, 2)); return; }
   for (const l of links) {
     if (isCurrent(l)) continue;
     if (l.active) await stripe('POST', `/payment_links/${l.id}`, { active: 'false' });
@@ -210,6 +229,7 @@ if (require.main === module) {
     if (!cmd) return setup();
     if (cmd === 'activate') return setActive(true);
     if (cmd === 'deactivate') return setActive(false);
+    if (cmd === 'solo') return setup(true);
     if (cmd === 'savings') return CARTS.forEach((c) => console.log(`${cartKey(c)} ($${cartTotal(c) / 100}): ${savingsText(c)}`));
     console.error('usage: (no args) | activate | deactivate | savings');
     process.exit(2);

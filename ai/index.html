@@ -37,6 +37,10 @@
   .buybox .after { font-size: 15px; color: var(--muted); }
   .buybox .btn { width: 100%; margin-top: 14px; }
   .buybox .micro { text-align: center; }
+  .buybox .other { margin: 16px 0 8px; font-size: 15px; font-weight: 700; text-align: center; }
+  .buybox .picks { display: grid; gap: 8px; }
+  .buybox .picks a { display: block; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
+  @media (hover: hover) { .buybox .picks a:hover { border-color: var(--ink); } }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
   .styles { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
   .styles li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; font-size: 16px; line-height: 1.4; }
@@ -63,6 +67,12 @@
     <div class="buybox">
       <div class="line"><span class="big">$97</span><span class="after" id="after">Launch price until Dec 30. Then $194.</span></div>
       <a class="btn btn-red" href="checkout/">Get the AI Video Editor</a>
+      <p class="other">Want to start with a different one? Same $97:</p>
+      <div class="picks">
+        <a href="checkout/?pick=outreach">AI Outreach System</a>
+        <a href="checkout/?pick=researcher">Viral Video Researcher</a>
+        <a href="checkout/?pick=social">Social Media Manager</a>
+      </div>
       <p class="micro">One-time payment. All sales are final. Needs your own paid Claude plan.</p>
     </div>
     <div class="stats">
@@ -154,7 +164,7 @@
   // Carry ?src=... to the checkout page, so each sale shows where it came from.
   var src = new URLSearchParams(location.search).get('src') || new URLSearchParams(location.search).get('utm_source') || '';
   src = src.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
-  if (src) document.querySelectorAll('a[href="checkout/"]').forEach(function (a) { a.href = 'checkout/?src=' + src; });
+  if (src) document.querySelectorAll('a[href^="checkout/"]').forEach(function (a) { a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'src=' + src; });
 
   // Landing video: a still with a play button, swapped for the YouTube player on tap.
   var box = document.getElementById('vid');
