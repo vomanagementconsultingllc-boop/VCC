@@ -12,11 +12,12 @@
 //   - GBN AI goes to $997 on Dec 31 (the checkout page counts down to it).
 //   - Dec 4 (Nathan): the $97 entry buy can be any one system, not just the editor.
 //     /ai/checkout/?pick=outreach (or researcher, social) makes that system the $97
-//     base, and the others stay add-ons at the prices above. The editor isn't sold
-//     as an add-on yet. GBN AI stays $179.
+//     base, and the others stay add-ons at the prices above. The editor is an add-on
+//     there too: $69 for the first hour, then $197 (Nathan, Dec 4). GBN AI stays $179.
 // So there is one payment link per cart the checkout page can send people to.
 // A cart item "researcher@197" means the add-on at its regular price, and
-// "researcher@97" means that system as the $97 base.
+// "researcher@97" means that system as the $97 base. "editor@69" is the editor as a
+// 1-hour add-on (a plain "editor" is the editor as the base).
 //
 //   node scripts/gbn-stripe-setup.js            create/find everything, retire old links and prices, print ids
 //   node scripts/gbn-stripe-setup.js activate   switch the current links on
@@ -33,7 +34,7 @@ const KEY = process.env.STRIPE_KEY || 'proxy-injected';
 const SITE = 'https://vocreativeco.com';
 
 const TIERS = {
-  editor: { name: 'AI Video Editor', price: 9700,
+  editor: { name: 'AI Video Editor', price: 9700, addon: 6900, regular: 19700,
     description: 'A Claude video editor that turns your raw video into a finished vertical video in your brand. Five formats: yapping, green screen collage, split screen, educational and tier list, plus a bonus voice-over format. It storyboards first, then renders.' },
   researcher: { name: 'Viral Video Researcher', price: 3700, regular: 19700,
     description: 'A Claude research agent that finds short-form videos blowing up in your niche, breaks down why they worked, and turns them into ready-to-film ideas with hooks.' },
@@ -66,7 +67,7 @@ const CARTS = [
 const SOLO_PRICE = 9700;
 const base = (item) => item.split('@')[0];
 const itemPrice = (item) => (item.endsWith('@197') ? TIERS[base(item)].regular
-  : item.endsWith('@97') ? SOLO_PRICE : TIERS[item].price);
+  : item.endsWith('@97') ? SOLO_PRICE : item.endsWith('@69') ? TIERS[base(item)].addon : TIERS[item].price);
 const cartKey = (cart) => cart.join('+');
 const cartTotal = (cart) => cart.reduce((n, k) => n + itemPrice(k), 0);
 const isSolo = (cart) => cart[0].endsWith('@97'); // starts with another system as the $97 base
@@ -74,14 +75,15 @@ const isSolo = (cart) => cart[0].endsWith('@97'); // starts with another system 
 // Same carts for each other base: on its own, with 1-hour add-ons while that
 // stays under GBN AI's price (the checkout sends bigger carts to GBN AI), and
 // with $197 add-ons. Add-ons keep the checkout page's order.
-const ADDON_ORDER = ['researcher', 'social', 'outreach'];
-for (const b of ADDON_ORDER) {
+const ADDON_ORDER = ['editor', 'researcher', 'social', 'outreach'];
+const hourItem = (k) => (k === 'editor' ? 'editor@69' : k);
+for (const b of ['researcher', 'social', 'outreach']) {
   const others = ADDON_ORDER.filter((k) => k !== b);
   const subsets = [[]];
   others.forEach((k) => subsets.slice().forEach((sub) => subsets.push([...sub, k])));
   subsets.sort((x, y) => x.length - y.length || others.indexOf(x[0]) - others.indexOf(y[0]));
   for (const sub of subsets) {
-    const hour = [`${b}@97`, ...sub];
+    const hour = [`${b}@97`, ...sub.map(hourItem)];
     if (cartTotal(hour) < TIERS.full.price) CARTS.push(hour);
   }
   for (const sub of subsets) if (sub.length) CARTS.push([`${b}@97`, ...sub.map((k) => `${k}@197`)]);
@@ -179,6 +181,10 @@ async function setup(onlySolo = false) {
     }
     priceOf[key] = (await findOrCreatePrice(product, key, t.price, `${t.name} ($${t.price / 100})`)).id;
     out.products[key] = { product: product.id, price: priceOf[key], amount: t.price / 100 };
+    if (t.addon) {
+      priceOf[`${key}@69`] = (await findOrCreatePrice(product, key, t.addon, `${t.name} ($${t.addon / 100}, add-on)`)).id;
+      out.products[key].addon = { price: priceOf[`${key}@69`], amount: t.addon / 100 };
+    }
     if (t.regular) {
       priceOf[`${key}@197`] = (await findOrCreatePrice(product, key, t.regular, `${t.name} ($${t.regular / 100}, regular)`)).id;
       out.products[key].regular = { price: priceOf[`${key}@197`], amount: t.regular / 100 };
