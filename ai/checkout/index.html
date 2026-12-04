@@ -246,7 +246,10 @@
   // editor charges $50 a video ($1,500 for 30 daily videos); a social media
   // manager costs $2,000.
   var EDITOR_PER_VIDEO = 50, DAYS = 30, SMM = 2000;
+  // The editor is an add-on only when another system is the base. Its 1-hour cart item
+  // is "editor@69", because a plain "editor" in a cart means the editor as the $97 base.
   var ADDONS = [
+    { key: 'editor', hourKey: 'editor@69', name: 'AI Video Editor', price: 69, text: 'Turns your raw video into a finished one.' },
     { key: 'researcher', name: 'Viral Video Researcher', price: 37, text: 'Tells you what to post.' },
     { key: 'social', name: 'Social Media Manager', price: 37, text: 'Plans your posts and tells you what’s working.' },
     { key: 'outreach', name: 'AI Outreach System', price: 69, text: 'Finds leads and messages them for you.' }
@@ -269,8 +272,8 @@
     // here from `node scripts/gbn-stripe-setup.js bases`. A cart with no link isn't for sale yet.
   };
   // The $97 entry buy can be any one system (?pick=researcher|social|outreach, editor by
-  // default). The other systems stay add-ons at their usual prices. The editor isn't
-  // offered as an add-on yet, so someone who starts with another system can't add it here.
+  // default). The other systems stay add-ons at their usual prices (the editor: $69 for
+  // the first hour, then $197, Nathan Dec 4).
   var SYSTEMS = {
     editor: { name: 'AI Video Editor', text: 'Turns your raw video into a finished one.' },
     researcher: { name: 'Viral Video Researcher', text: 'Tells you what to post.' },
@@ -283,7 +286,7 @@
   if (!Object.prototype.hasOwnProperty.call(SYSTEMS, base) || !ready(base)) base = 'editor';
   var baseItem = function () { return base === 'editor' ? 'editor' : base + '@97'; };
   var offered = function () { return ADDONS.filter(function (a) { return a.key !== base; }); };
-  var VALUE = BASE_PRICE + REGULAR * ADDONS.length; // $688
+  var VALUE = BASE_PRICE + REGULAR * (Object.keys(SYSTEMS).length - 1); // $688
 
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return '$' + n.toLocaleString('en-US'); };
@@ -355,7 +358,7 @@
     document.querySelectorAll('.addon').forEach(function (el) { el.classList.toggle('on', el.querySelector('input').checked); });
     var ended = expired();
     var total = BASE_PRICE + picks.reduce(function (n, a) { return n + priceOf(a); }, 0);
-    var cartKey = [baseItem()].concat(picks.map(function (a) { return ended ? a.key + '@197' : a.key; })).join('+');
+    var cartKey = [baseItem()].concat(picks.map(function (a) { return ended ? a.key + '@197' : (a.hourKey || a.key); })).join('+');
     var cartLink = LINKS[cartKey];
     var isEditor = base === 'editor';
     $('total').textContent = money(total);
