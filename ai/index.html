@@ -63,7 +63,7 @@
     <p class="lead">The Claude editor from my GBN AI team. Send it a raw video, approve the storyboard, and get a finished vertical video. No editing app.</p>
     <!-- Landing video. Set data-youtube to the YouTube video id (unlisted is fine).
          With no id the box is left out on the live site, so the page never shows an empty player. -->
-    <div class="vid" id="vid" data-youtube="" hidden></div>
+    <div class="vid" id="vid" data-youtube="7pjbRWy2W0s" hidden></div>
     <div class="buybox">
       <div class="line"><span class="big">$97</span><span class="after" id="after">Launch price until Dec 30. Then $194.</span></div>
       <a class="btn btn-red" href="checkout/">Get the AI Video Editor</a>
@@ -179,8 +179,8 @@
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
       f.title = 'The AI Video Editor at work';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      f.allowFullscreen = true;
+      f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+      f.setAttribute('allowfullscreen', '');
       box.replaceChild(f, b);
     });
     box.appendChild(b);
