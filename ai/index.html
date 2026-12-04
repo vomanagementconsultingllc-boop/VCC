@@ -23,7 +23,14 @@
   .hero { padding-top: 44px; padding-bottom: 44px; text-align: center; }
   .hero h1 { max-width: 14ch; margin: 0 auto; }
   .hero .lead { max-width: 40ch; margin-left: auto; margin-right: auto; }
-  .hero .stats { max-width: 720px; margin: 28px auto 26px; }
+  .hero .stats { max-width: 720px; margin: 22px auto 0; }
+  /* Landing video. Tap to play; YouTube only loads after the tap, so the page stays fast. */
+  .vid { position: relative; width: 100%; max-width: 720px; margin: 24px auto 18px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #000; box-shadow: 0 18px 40px rgba(0,0,0,.16); }
+  .vid button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000 center / cover no-repeat; cursor: pointer; }
+  .vid button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--red) 56% 50% / 26px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M0 0l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E"); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .vid button span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vid.soon { display: grid; place-items: center; padding: 20px; background: repeating-linear-gradient(135deg, #1b1b1b 0 14px, #222 14px 28px); color: #fff; font-weight: 700; text-align: center; }
   .buybox { max-width: 520px; margin: 0 auto; padding: 22px; border: 2px solid var(--ink); border-radius: 20px; text-align: left; }
   .buybox .line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .buybox .big { font-size: 46px; font-weight: 800; letter-spacing: -.03em; }
@@ -50,15 +57,18 @@
     <p class="pill">GBN AI</p>
     <h1>Get my AI Video Editor.</h1>
     <p class="lead">The Claude editor from my GBN AI team. Send it a raw video, approve the storyboard, and get a finished vertical video. No editing app.</p>
-    <div class="stats">
-      <div><b>1.5M+</b><span>views from my AI framework</span></div>
-      <div><b>78,829</b><span>views on a reel made in about 2 minutes</span></div>
-      <div><b>3</b><span>hook versions written for every video</span></div>
-    </div>
+    <!-- Landing video. Set data-youtube to the YouTube video id (unlisted is fine).
+         With no id the box is left out on the live site, so the page never shows an empty player. -->
+    <div class="vid" id="vid" data-youtube="" hidden></div>
     <div class="buybox">
       <div class="line"><span class="big">$97</span><span class="after" id="after">Launch price until Dec 30. Then $194.</span></div>
       <a class="btn btn-red" href="checkout/">Get the AI Video Editor</a>
       <p class="micro">One-time payment. All sales are final. Needs your own paid Claude plan.</p>
+    </div>
+    <div class="stats">
+      <div><b>1.5M+</b><span>views from my AI framework</span></div>
+      <div><b>78,829</b><span>views on a reel made in about 2 minutes</span></div>
+      <div><b>3</b><span>hook versions written for every video</span></div>
     </div>
   </div>
 
@@ -145,6 +155,32 @@
   var src = new URLSearchParams(location.search).get('src') || new URLSearchParams(location.search).get('utm_source') || '';
   src = src.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
   if (src) document.querySelectorAll('a[href="checkout/"]').forEach(function (a) { a.href = 'checkout/?src=' + src; });
+
+  // Landing video: a still with a play button, swapped for the YouTube player on tap.
+  var box = document.getElementById('vid');
+  var yt = (box.getAttribute('data-youtube') || '').replace(/[^\w-]/g, '');
+  if (yt) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Play the video');
+    b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg)';
+    b.innerHTML = '<span>Watch it work</span>';
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      f.title = 'The AI Video Editor at work';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      box.replaceChild(f, b);
+    });
+    box.appendChild(b);
+    box.hidden = false;
+  } else if (location.hostname !== 'vocreativeco.com' && location.hostname !== 'www.vocreativeco.com') {
+    // Previews only: show where the video will sit.
+    box.className += ' soon';
+    box.textContent = 'Landing video goes here';
+    box.hidden = false;
+  }
 })();
 </script>
 </body>
