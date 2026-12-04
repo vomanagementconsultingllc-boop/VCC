@@ -44,6 +44,10 @@
   .addon input:checked ~ .check svg, .base .check svg { opacity: 1; }
   .addon input:focus-visible ~ .check { outline: 3px solid var(--focus); outline-offset: 2px; }
   .addon.on { background: #FAFAFA; }
+  .swap { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+  .swap-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .swap-btns button { padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  @media (hover: hover) { .swap-btns button:hover { border-color: var(--ink); } }
   .sub { margin: 26px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
   .card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; }
@@ -126,7 +130,7 @@
 </head>
 <body>
 <div class="bar" id="bar" role="note">
-  GBN AI goes to $997 on Dec 31
+  The $97 launch price ends Dec 30
   <span class="clock" aria-hidden="true"><span id="cd-d">0d</span><span id="cd-h">00h</span><span id="cd-m">00m</span><span id="cd-s">00s</span></span>
 </div>
 
@@ -139,15 +143,21 @@
         <div class="item base">
           <span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 6.2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
           <div class="txt">
-            <h3>AI Video Editor</h3>
-            <p>Turns your raw video into a finished one.</p>
+            <h3 id="base-name">AI Video Editor</h3>
+            <p id="base-text">Turns your raw video into a finished one.</p>
           </div>
           <div class="px"><b>$97</b></div>
         </div>
       </div>
+      <div class="swap" id="swap-wrap" hidden>
+        Want to start with a different one? Same $97:
+        <div class="swap-btns" id="swap"></div>
+      </div>
 
-      <p class="sub">Add to your order</p>
-      <div class="box" id="addons"></div>
+      <div id="addon-area">
+        <p class="sub">Add to your order</p>
+        <div class="box" id="addons"></div>
+      </div>
     </div>
 
     <aside class="side">
@@ -160,15 +170,15 @@
           <div class="val"><s>$688 value</s><span class="off" id="up-off">74% OFF</span></div>
           <ul>
             <li>All 4 AI systems</li>
-            <li>Bonus: how I make content go viral</li>
-            <li>The private GBN AI Discord</li>
+            <li>One studio agent that runs all 4 together</li>
+            <li>Help from me in the Discord</li>
           </ul>
         </div>
 
         <!-- They added nothing: the deadline -->
         <p class="deadline" id="deadline">These launch prices end <b>Dec 30</b>.</p>
 
-        <div class="chart" aria-live="polite">
+        <div class="chart" id="chart" aria-live="polite">
           <h3>How much you’re saving on average</h3>
           <div class="row-l"><span>A quality editor<small>$50 a video, posting every day for 30 days</small></span><span id="editor-cost">$1,500</span></div>
           <div class="track"><div class="fill them" id="bar-editor"></div></div>
@@ -197,7 +207,7 @@
     <button class="x" type="button" data-close aria-label="Close">×</button>
     <p class="kicker">Before you check out</p>
     <h2 id="m-team-title">Complete your entire marketing team!</h2>
-    <p class="desc">Your AI Video Editor makes the videos. Add the Researcher so you always know what to post, and the Social Media Manager so you know what’s working.</p>
+    <p class="desc" id="m-team-desc">Your AI Video Editor makes the videos. Add the Researcher so you always know what to post, and the Social Media Manager so you know what’s working.</p>
     <div id="m-team-items"></div>
     <button class="btn btn-red" id="m-team-add" type="button">Add both: $74</button>
     <button class="alt" type="button" data-close>No thanks</button>
@@ -213,8 +223,8 @@
     <div class="val"><s id="m-gbn-value">$688 value</s><span class="off" id="m-gbn-off">74% OFF</span></div>
     <ul>
       <li>All 4 AI systems: editor, researcher, social media manager and outreach</li>
-      <li>Bonus: how I make content go viral</li>
-      <li>The private GBN AI Discord</li>
+      <li>One studio agent that runs all 4 together</li>
+      <li>Help from me in the Discord</li>
     </ul>
     <p class="soon" id="m-gbn-soon">GBN AI goes to <b>$997</b> on Dec 31.</p>
     <a class="btn btn-red" id="m-gbn-yes" href="#">Get all 4 for $82 more</a>
@@ -231,12 +241,15 @@
   var HOUR = 60 * 60 * 1000;         // 1-hour add-on window, from the first time this person opens checkout
   var GBN = 179, GBN_LATER = 997;
   var DEADLINE = Date.parse('2026-12-31T05:00:00Z'); // Dec 31, 12:00 AM Eastern
-  var EDITOR_PRICE = 97;
+  var BASE_PRICE = 97;               // the entry buy: any one system
   // What you'd pay instead in the first 30 days (Nathan's numbers): a quality
   // editor charges $50 a video ($1,500 for 30 daily videos); a social media
   // manager costs $2,000.
   var EDITOR_PER_VIDEO = 50, DAYS = 30, SMM = 2000;
+  // The editor is an add-on only when another system is the base. Its 1-hour cart item
+  // is "editor@69", because a plain "editor" in a cart means the editor as the $97 base.
   var ADDONS = [
+    { key: 'editor', hourKey: 'editor@69', name: 'AI Video Editor', price: 69, text: 'Turns your raw video into a finished one.' },
     { key: 'researcher', name: 'Viral Video Researcher', price: 37, text: 'Tells you what to post.' },
     { key: 'social', name: 'Social Media Manager', price: 37, text: 'Plans your posts and tells you what’s working.' },
     { key: 'outreach', name: 'AI Outreach System', price: 69, text: 'Finds leads and messages them for you.' }
@@ -247,7 +260,7 @@
     'editor+social': 'https://buy.stripe.com/7sY14p1G1gIo1z71849fW0F',
     'editor+outreach': 'https://buy.stripe.com/fZufZjgAV0Jq6Tr1849fW0G',
     'editor+researcher+social': 'https://buy.stripe.com/28EaEZ5WhgIo6Trg2Y9fW0H',
-    'full': 'https://buy.stripe.com/fZucN73O91Nu1z75ok9fW0I',
+    'full': 'https://buy.stripe.com/6oU3cxgAV2Ry2Dbg2Y9fW0Q',
     'editor+researcher@197': 'https://buy.stripe.com/28EfZjdoJ4ZG2DbcQM9fW0J',
     'editor+social@197': 'https://buy.stripe.com/5kQeVf3O92Ry6Tr8Aw9fW0K',
     'editor+outreach@197': 'https://buy.stripe.com/5kQ5kF3O94ZG91z3gc9fW0L',
@@ -255,8 +268,25 @@
     'editor+researcher@197+outreach@197': 'https://buy.stripe.com/00w5kFesNbo46Tr8Aw9fW0N',
     'editor+social@197+outreach@197': 'https://buy.stripe.com/cNidRbgAV2Ry6TraIE9fW0O',
     'editor+researcher@197+social@197+outreach@197': 'https://buy.stripe.com/7sYcN7esNcs8fpX1849fW0P'
+    // Carts that start with another system ("outreach@97+researcher" and so on) get added
+    // here from `node scripts/gbn-stripe-setup.js bases`. A cart with no link isn't for sale yet.
   };
-  var VALUE = EDITOR_PRICE + REGULAR * ADDONS.length; // $688
+  // The $97 entry buy can be any one system (?pick=researcher|social|outreach, editor by
+  // default). The other systems stay add-ons at their usual prices (the editor: $69 for
+  // the first hour, then $197, Nathan Dec 4).
+  var SYSTEMS = {
+    editor: { name: 'AI Video Editor', text: 'Turns your raw video into a finished one.' },
+    researcher: { name: 'Viral Video Researcher', text: 'Tells you what to post.' },
+    social: { name: 'Social Media Manager', text: 'Plans your posts and tells you what’s working.' },
+    outreach: { name: 'AI Outreach System', text: 'Finds leads and messages them for you.' }
+  };
+  // A system can be the base only once its Stripe link is in LINKS.
+  var ready = function (k) { return !!LINKS[k === 'editor' ? 'editor' : k + '@97']; };
+  var base = new URLSearchParams(location.search).get('pick') || 'editor';
+  if (!Object.prototype.hasOwnProperty.call(SYSTEMS, base) || !ready(base)) base = 'editor';
+  var baseItem = function () { return base === 'editor' ? 'editor' : base + '@97'; };
+  var offered = function () { return ADDONS.filter(function (a) { return a.key !== base; }); };
+  var VALUE = BASE_PRICE + REGULAR * (Object.keys(SYSTEMS).length - 1); // $688
 
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return '$' + n.toLocaleString('en-US'); };
@@ -277,12 +307,14 @@
 
   // Add-on rows
   var check = '<span class="check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 6.2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2"/></svg></span>';
-  $('addons').innerHTML = ADDONS.map(function (a) {
-    return '<label class="item addon" data-key="' + a.key + '">' +
-      '<input type="checkbox" value="' + a.key + '">' + check +
-      '<span class="txt"><h3>' + a.name + '</h3><p>' + a.text + '</p></span>' +
-      '<span class="px" id="px-' + a.key + '"></span></label>';
-  }).join('');
+  function drawAddons() {
+    $('addons').innerHTML = offered().map(function (a) {
+      return '<label class="item addon" data-key="' + a.key + '">' +
+        '<input type="checkbox" value="' + a.key + '">' + check +
+        '<span class="txt"><h3>' + a.name + '</h3><p>' + a.text + '</p></span>' +
+        '<span class="px" id="px-' + a.key + '"></span></label>';
+    }).join('');
+  }
 
   function priceOf(a) { return expired() ? REGULAR : a.price; }
 
@@ -297,12 +329,12 @@
       : '<span class="tags"><span class="off">' + pct(a.price, REGULAR) + '</span><span class="timer" data-timer>60:00</span></span>';
   }
   function drawPrices() {
-    ADDONS.forEach(function (a) { $('px-' + a.key).innerHTML = priceHtml(a) + tagsHtml(a); });
+    offered().forEach(function (a) { $('px-' + a.key).innerHTML = priceHtml(a) + tagsHtml(a); });
     if (!$('m-team').hidden) drawTeam();
   }
 
   function selected() {
-    return ADDONS.filter(function (a) { return document.querySelector('#addons input[value="' + a.key + '"]').checked; });
+    return offered().filter(function (a) { return document.querySelector('#addons input[value="' + a.key + '"]').checked; });
   }
 
   // withSmm: compare against an editor AND a social media manager (GBN AI).
@@ -325,20 +357,27 @@
     var picks = selected();
     document.querySelectorAll('.addon').forEach(function (el) { el.classList.toggle('on', el.querySelector('input').checked); });
     var ended = expired();
-    var total = EDITOR_PRICE + picks.reduce(function (n, a) { return n + priceOf(a); }, 0);
-    var cartKey = ['editor'].concat(picks.map(function (a) { return ended ? a.key + '@197' : a.key; })).join('+');
+    var total = BASE_PRICE + picks.reduce(function (n, a) { return n + priceOf(a); }, 0);
+    var cartKey = [baseItem()].concat(picks.map(function (a) { return ended ? a.key + '@197' : (a.hourKey || a.key); })).join('+');
     var cartLink = LINKS[cartKey];
+    var isEditor = base === 'editor';
     $('total').textContent = money(total);
 
     var go = $('go'), alt = $('alt');
     $('upsell').hidden = picks.length === 0;
-    $('deadline').hidden = !(picks.length === 0 && launch());
+    // The launch deadline and the editor chart are about the editor.
+    $('deadline').hidden = !(isEditor && picks.length === 0 && launch());
+    $('chart').hidden = !isEditor && picks.length === 0;
+    go.removeAttribute('aria-disabled');
+    go.style.opacity = '';
 
     if (picks.length === 0) {
-      go.textContent = 'Continue to payment: ' + money(total);
-      go.href = withSrc(LINKS.editor);
+      var ready = !!LINKS[baseItem()];
+      go.textContent = ready ? 'Continue to payment: ' + money(total) : 'Not available yet';
+      go.href = ready ? withSrc(LINKS[baseItem()]) : '#';
+      if (!ready) { go.setAttribute('aria-disabled', 'true'); go.style.opacity = '.5'; }
       alt.hidden = true;
-      drawChart(false, 'You, with the AI Video Editor', total);
+      if (isEditor) drawChart(false, 'You, with the AI Video Editor', total);
       return;
     }
 
@@ -409,8 +448,17 @@
 
   // Popup 1: "Complete your entire marketing team!" with the Researcher and
   // the Social Media Manager, shown when they land on the cart.
-  var TEAM = ADDONS.filter(function (a) { return a.key === 'researcher' || a.key === 'social'; });
+  var TEAM = [];
   var teamPicked = {};
+  function setTeam() {
+    TEAM = base === 'editor'
+      ? offered().filter(function (a) { return a.key === 'researcher' || a.key === 'social'; })
+      : offered();
+    teamPicked = {};
+    $('m-team-desc').textContent = base === 'editor'
+      ? 'Your AI Video Editor makes the videos. Add the Researcher so you always know what to post, and the Social Media Manager so you know what’s working.'
+      : 'Your ' + SYSTEMS[base].name + ' is in your order. Add these while they’re at the 1-hour price.';
+  }
   function drawTeam() {
     $('m-team-items').innerHTML = TEAM.map(function (a) {
       var on = !!teamPicked[a.key];
@@ -422,7 +470,7 @@
     var chosen = TEAM.filter(function (a) { return teamPicked[a.key]; });
     var adding = chosen.length ? chosen : TEAM; // nothing tapped: the button adds both
     var sum = adding.reduce(function (n, a) { return n + priceOf(a); }, 0);
-    $('m-team-add').textContent = (adding.length === TEAM.length ? 'Add both: ' : 'Add to my order: ') + money(sum);
+    $('m-team-add').textContent = (adding.length === TEAM.length && TEAM.length === 2 ? 'Add both: ' : 'Add to my order: ') + money(sum);
   }
   $('m-team-items').addEventListener('click', function (e) {
     var b = e.target.closest('[data-pick]');
@@ -447,21 +495,50 @@
   $('go').addEventListener('click', function (e) {
     if (selected().length) return; // with add-ons, the button already offers GBN AI
     e.preventDefault();
-    var more = GBN - EDITOR_PRICE;
+    if (!LINKS[baseItem()]) return; // not for sale yet
+    var more = GBN - BASE_PRICE;
     $('m-gbn-title').textContent = 'Get your whole marketing team for ' + money(more) + ' more.';
     $('m-gbn-value').textContent = money(VALUE) + ' value';
     $('m-gbn-off').textContent = pct(GBN, VALUE);
     $('m-gbn-soon').hidden = !launch();
     $('m-gbn-yes').textContent = 'Get all 4 for ' + money(more) + ' more';
     $('m-gbn-yes').href = withSrc(LINKS.full);
-    $('m-gbn-no').textContent = 'No thanks, continue with ' + money(EDITOR_PRICE);
-    $('m-gbn-no').href = withSrc(LINKS.editor);
+    $('m-gbn-no').textContent = 'No thanks, continue with ' + money(BASE_PRICE);
+    $('m-gbn-no').href = withSrc(LINKS[baseItem()]);
     openModal('m-gbn');
   });
 
+  // Which system is the $97 base. Switching keeps them on this page.
+  function setBase(key) {
+    base = key;
+    $('base-name').textContent = SYSTEMS[base].name;
+    $('base-text').textContent = SYSTEMS[base].text;
+    var others = Object.keys(SYSTEMS).filter(function (k) { return k !== base && ready(k); });
+    $('swap-wrap').hidden = others.length === 0;
+    $('swap').innerHTML = others.map(function (k) {
+      return '<button type="button" data-base="' + k + '">' + SYSTEMS[k].name + '</button>';
+    }).join('');
+    $('bar').hidden = base !== 'editor' || !launch(); // the launch countdown is the editor's
+    drawAddons();
+    setTeam();
+    drawPrices();
+    render();
+  }
+  $('swap').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-base]');
+    if (!b) return;
+    var key = b.getAttribute('data-base');
+    try {
+      var u = new URL(location.href);
+      if (key === 'editor') u.searchParams.delete('pick'); else u.searchParams.set('pick', key);
+      history.replaceState(null, '', u.toString());
+    } catch (err) { /* address bar stays as it was */ }
+    setBase(key);
+    if ($('base-name').scrollIntoView) $('base-name').scrollIntoView({ block: 'nearest' });
+  });
+
   $('addons').addEventListener('change', render);
-  drawPrices();
-  render();
+  setBase(base);
   tick();
   setInterval(tick, 1000);
   // Show popup 1 a moment after they land on the cart.

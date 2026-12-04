@@ -12,10 +12,10 @@
 //       "researcher": { "url": "..." },
 //       "social":     { "url": "..." },
 //       "outreach":   { "url": "..." },
-//       "full":       { "url": "<folder with all 4>", "bonus": "<the bonus video>",
-//                       "discord": "<invite link to the private GBN AI Discord>" }
+//       "full":       { "url": "<folder with everything>" }
 //     }
 //   }
+// Every email ends with the Discord invite (DISCORD below), so no tier needs its own.
 // A system with no url still gets a "coming within 24 hours" line, and
 // Nathan's sale ping says which files to send by hand.
 
@@ -41,6 +41,7 @@ const PAYMENT_LINKS = {
   plink_1UekwhQQ9MdDPoingKXDiCaA: ['editor', 'outreach'],
   plink_1UekwiQQ9MdDPoin2UHnIPqq: ['editor', 'researcher', 'social'],
   plink_1UekwjQQ9MdDPoinwPmz34xE: ['full'],
+  plink_1Ui7OnQQ9MdDPoinYxOr9quF: ['full'], // replacement full link (Dec 2), old one above kept for past orders
   // after the 1-hour window: add-ons at $197
   plink_1UelDTQQ9MdDPointH76IG6R: ['editor', 'researcher'],
   plink_1UelDUQQ9MdDPoinYVzbnJQ5: ['editor', 'social'],
@@ -49,6 +50,8 @@ const PAYMENT_LINKS = {
   plink_1UelDWQQ9MdDPoinyShLO7BQ: ['editor', 'researcher', 'outreach'],
   plink_1UelDWQQ9MdDPoiniqk9V3FV: ['editor', 'social', 'outreach'],
   plink_1UelDXQQ9MdDPoinaPjCkEhG: ['editor', 'researcher', 'social', 'outreach'],
+  // Carts that start with another system as the $97 base (gbn_key like outreach@97+researcher)
+  // aren't listed here: their link metadata (tiers) says what they bought.
 };
 
 // Which GBN systems a Stripe checkout session bought, or null if it isn't GBN AI.
@@ -83,16 +86,12 @@ function button(href, label, bg = '#0a0a0a') {
   return `<a href="${esc(href)}" style="display:inline-block;padding:14px 20px;background:${bg};border-radius:10px;font:700 15px/1 ${FONT};color:#ffffff;text-decoration:none">${label}</a>`;
 }
 
-// One row per thing they get: { name, url, kind } (kind: 'files' or 'video').
+// One row per thing they get: { name, url, kind }.
 function itemsFor(tiers, delivery) {
   const items = [];
   tiers.forEach((k) => {
     const d = delivery.tiers[k] || {};
     items.push({ name: TIERS[k].name, url: d.url || '', kind: 'files' });
-    if (k === 'full') {
-      items.push({ name: 'Bonus: how I use it to make content that goes viral', url: d.bonus || '', kind: 'video' });
-      items.push({ name: 'The private GBN AI Discord', url: d.discord || '', kind: 'discord' });
-    }
   });
   return items;
 }
@@ -106,13 +105,15 @@ function buyerEmail({ tiers, name, delivery }) {
   const items = itemsFor(tiers, delivery);
   const missing = items.filter((i) => !i.url).map((i) => i.name);
   const what = productName(tiers);
+  // With no file links yet, don't promise folders: just say when the files come.
+  const intro = missing.length === items.length
+    ? 'Your files and setup guide will be at this email within 24 hours.'
+    : 'Each folder has one zip to download and a setup guide. Read the setup guide first. Save this email: the folders get updated when I improve the systems.';
   const subject = missing.length === items.length ? `Thanks for getting ${what}` : `Your ${tiers[0] === 'full' ? 'GBN AI' : what} files`;
 
   const rows = items.map((i) => {
     const action = i.url
-      ? (i.kind === 'discord'
-        ? button(i.url, 'Join the private Discord &rarr;', '#5865F2')
-        : button(i.url, i.kind === 'video' ? 'Watch the video &rarr;' : 'Open your files &rarr;'))
+      ? button(i.url, 'Open your files &rarr;')
       : `<p style="margin:0;font:15px/1.5 ${FONT};color:#3a3a3a">I&rsquo;m putting this together by hand. You&rsquo;ll get it at this email within 24 hours.</p>`;
     return `<tr><td style="padding:12px 0 0">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e6e6e6;border-radius:14px;background:#fafafa"><tr><td style="padding:18px 20px">
@@ -129,8 +130,8 @@ function buyerEmail({ tiers, name, delivery }) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
   <tr><td>
     <p style="margin:0 0 16px;font:16px/1.6 ${FONT};color:#1a1a1a">${esc(hey)}</p>
-    <h1 style="margin:0 0 12px;font:800 28px/1.15 ${FONT};letter-spacing:-.02em;color:#0a0a0a">Thanks for getting ${esc(tiers[0] === 'full' ? 'GBN AI' : what)}.</h1>
-    <p style="margin:0 0 4px;font:16px/1.6 ${FONT};color:#1a1a1a">Each folder has the Claude skill files and a setup guide. Start with the setup guide. Save this email: the folders get updated when I improve the systems.</p>
+    <h1 style="margin:0 0 12px;font:800 28px/1.15 ${FONT};letter-spacing:-.02em;color:#0a0a0a">Thanks for getting ${esc(tiers[0] === 'full' ? 'GBN AI' : 'the ' + what)}.</h1>
+    <p style="margin:0 0 4px;font:16px/1.6 ${FONT};color:#1a1a1a">${esc(intro)}</p>
   </td></tr>
   ${rows}
   <tr><td style="padding:28px 0 0">
@@ -148,8 +149,8 @@ function buyerEmail({ tiers, name, delivery }) {
   const text = [
     hey,
     '',
-    `Thanks for getting ${tiers[0] === 'full' ? 'GBN AI' : what}.`,
-    'Each folder has the Claude skill files and a setup guide. Start with the setup guide. Save this email: the folders get updated when I improve the systems.',
+    `Thanks for getting ${tiers[0] === 'full' ? 'GBN AI' : 'the ' + what}.`,
+    intro,
     '',
     ...items.flatMap((i) => [i.name.toUpperCase(), i.url || "I'm putting this together by hand. You'll get it at this email within 24 hours.", '']),
     'Stuck on a step? Ask me in #ask-nathan on my Discord, or just reply to this email.',
