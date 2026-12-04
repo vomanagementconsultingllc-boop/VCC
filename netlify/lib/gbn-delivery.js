@@ -50,6 +50,8 @@ const PAYMENT_LINKS = {
   plink_1UelDWQQ9MdDPoinyShLO7BQ: ['editor', 'researcher', 'outreach'],
   plink_1UelDWQQ9MdDPoiniqk9V3FV: ['editor', 'social', 'outreach'],
   plink_1UelDXQQ9MdDPoinaPjCkEhG: ['editor', 'researcher', 'social', 'outreach'],
+  // Carts that start with another system as the $97 base (gbn_key like outreach@97+researcher)
+  // aren't listed here: their link metadata (tiers) says what they bought.
 };
 
 // Which GBN systems a Stripe checkout session bought, or null if it isn't GBN AI.
