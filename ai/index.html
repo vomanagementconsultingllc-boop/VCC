@@ -67,11 +67,15 @@
     <div class="buybox">
       <div class="line"><span class="big">$97</span><span class="after" id="after">Launch price until Dec 30. Then $194.</span></div>
       <a class="btn btn-red" href="checkout/">Get the AI Video Editor</a>
-      <p class="other">Want to start with a different one? Same $97:</p>
-      <div class="picks">
-        <a href="checkout/?pick=outreach">AI Outreach System</a>
-        <a href="checkout/?pick=researcher">Viral Video Researcher</a>
-        <a href="checkout/?pick=social">Social Media Manager</a>
+      <!-- Start with another system for $97. Hidden until its Stripe links are in
+           ai/checkout/ LINKS (node scripts/gbn-stripe-setup.js bases); then remove "hidden". -->
+      <div id="picks-wrap" hidden>
+        <p class="other">Want to start with a different one? Same $97:</p>
+        <div class="picks">
+          <a href="checkout/?pick=outreach">AI Outreach System</a>
+          <a href="checkout/?pick=researcher">Viral Video Researcher</a>
+          <a href="checkout/?pick=social">Social Media Manager</a>
+        </div>
       </div>
       <p class="micro">One-time payment. All sales are final. Needs your own paid Claude plan.</p>
     </div>

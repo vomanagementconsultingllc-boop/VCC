@@ -149,7 +149,7 @@
           <div class="px"><b>$97</b></div>
         </div>
       </div>
-      <div class="swap">
+      <div class="swap" id="swap-wrap" hidden>
         Want to start with a different one? Same $97:
         <div class="swap-btns" id="swap"></div>
       </div>
@@ -277,8 +277,10 @@
     social: { name: 'Social Media Manager', text: 'Plans your posts and tells you what’s working.' },
     outreach: { name: 'AI Outreach System', text: 'Finds leads and messages them for you.' }
   };
+  // A system can be the base only once its Stripe link is in LINKS.
+  var ready = function (k) { return !!LINKS[k === 'editor' ? 'editor' : k + '@97']; };
   var base = new URLSearchParams(location.search).get('pick') || 'editor';
-  if (!Object.prototype.hasOwnProperty.call(SYSTEMS, base)) base = 'editor';
+  if (!Object.prototype.hasOwnProperty.call(SYSTEMS, base) || !ready(base)) base = 'editor';
   var baseItem = function () { return base === 'editor' ? 'editor' : base + '@97'; };
   var offered = function () { return ADDONS.filter(function (a) { return a.key !== base; }); };
   var VALUE = BASE_PRICE + REGULAR * ADDONS.length; // $688
@@ -508,7 +510,9 @@
     base = key;
     $('base-name').textContent = SYSTEMS[base].name;
     $('base-text').textContent = SYSTEMS[base].text;
-    $('swap').innerHTML = Object.keys(SYSTEMS).filter(function (k) { return k !== base; }).map(function (k) {
+    var others = Object.keys(SYSTEMS).filter(function (k) { return k !== base && ready(k); });
+    $('swap-wrap').hidden = others.length === 0;
+    $('swap').innerHTML = others.map(function (k) {
       return '<button type="button" data-base="' + k + '">' + SYSTEMS[k].name + '</button>';
     }).join('');
     $('bar').hidden = base !== 'editor' || !launch(); // the launch countdown is the editor's
