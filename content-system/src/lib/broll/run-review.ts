@@ -4,7 +4,7 @@ import { aiConfigured, AiUnavailableError, type AiImage } from "@/lib/ai/client"
 import { reviewBroll } from "@/lib/ai/broll-review";
 import { describeFlag, evaluateFootage } from "@/lib/footage/checks";
 import { probeUrl } from "@/lib/footage/probe";
-import { BUCKETS } from "@/lib/storage";
+import { BROLL_FRAMES, BUCKETS } from "@/lib/storage";
 
 export type BrollOutcome = { status: "passed" | "failed" | "pending"; advice: string };
 
@@ -81,7 +81,14 @@ export async function runBrollReview(submissionId: string, userId: string | null
   // 2. Visual review.
   if (!aiConfigured() || sub.frame_paths.length === 0) return waiting;
   const frames: AiImage[] = [];
-  for (const path of sub.frame_paths) {
+  // This read uses the secret key, so never trust the stored paths: take only
+  // stills that sit next to this clip and carry its own id. (The database
+  // enforces the same rule on insert; this is the second lock.)
+  const stem = sub.storage_path.replace(/\.[a-z0-9]+$/, "");
+  const framePaths = sub.frame_paths
+    .filter((path) => path.startsWith(`${stem}-f`) && /^-f[1-6]\.jpg$/.test(path.slice(stem.length)))
+    .slice(0, BROLL_FRAMES);
+  for (const path of framePaths) {
     const { data: blob } = await admin.storage.from(BUCKETS.broll).download(path);
     if (blob) frames.push({ mediaType: "image/jpeg", base64: Buffer.from(await blob.arrayBuffer()).toString("base64") });
   }

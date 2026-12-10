@@ -145,7 +145,7 @@ export async function completeBrollUpload(input: {
   if (!request) return { error: "This item is no longer in your drop box." };
 
   const folder = `${request.client_id}/${request.id}/${input.submissionId}`;
-  const expectedFrame = /^-f[1-9]\.jpg$/;
+  const expectedFrame = /^-f[1-6]\.jpg$/;
   if (
     input.path !== `${folder}.${videoExtension(input.fileName)}` ||
     input.framePaths.length > BROLL_FRAMES ||
