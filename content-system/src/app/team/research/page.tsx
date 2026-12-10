@@ -5,7 +5,7 @@ import { ActionForm, SubmitButton } from "@/components/action-form";
 import { Badge, ButtonLink, Card, CardTitle, EmptyState, Field, Input, PageHeader, Select, Textarea, buttonClass } from "@/components/ui";
 import { FORMATS, formatDate } from "@/lib/labels";
 import { OUTLIER_RATIO } from "@/lib/research/metrics";
-import { addResearchItem, pullNiche, saveHook, setResearchStatus, turnIntoScript } from "./actions";
+import { addResearchItem, breakDownResearchItem, pullNiche, saveHook, setResearchStatus, turnIntoScript } from "./actions";
 
 export const metadata: Metadata = { title: "Research" };
 
@@ -116,6 +116,35 @@ export default async function ResearchPage({ searchParams }: PageProps<"/team/re
                     </a>
                     <span className="text-ink-3"> · {item.niche_tags.join(", ") || "no niche"}</span>
                   </p>
+                  {item.analyzed_at ? (
+                    <details className="mt-2">
+                      <summary className="cursor-pointer text-sm font-semibold text-ink">Why it worked</summary>
+                      <dl className="mt-2 space-y-2 text-sm">
+                        {(
+                          [
+                            ["Why it works", item.why_it_works],
+                            ["How it is built", item.structure_notes],
+                            ["How it is filmed", item.filming_notes],
+                            ["How it is edited", item.editing_notes],
+                          ] as const
+                        ).map(([label, value]) =>
+                          value ? (
+                            <div key={label}>
+                              <dt className="font-semibold text-ink">{label}</dt>
+                              <dd className="whitespace-pre-wrap text-ink-2">{value}</dd>
+                            </div>
+                          ) : null,
+                        )}
+                      </dl>
+                    </details>
+                  ) : item.transcript ? (
+                    <ActionForm action={breakDownResearchItem} className="mt-2">
+                      <input type="hidden" name="item_id" value={item.id} />
+                      <SubmitButton variant="secondary" pendingLabel="Reading it…">
+                        Break it down
+                      </SubmitButton>
+                    </ActionForm>
+                  ) : null}
                   {item.transcript && (
                     <details className="mt-2">
                       <summary className="cursor-pointer text-sm font-semibold text-ink">Transcript or caption</summary>

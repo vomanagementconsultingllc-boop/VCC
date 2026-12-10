@@ -77,7 +77,7 @@ export default async function ShootPage() {
           <span>
             <span className="block font-semibold text-ink">Extra clips to film</span>
             <span className="text-sm text-ink-2">
-              {brollOpen} short clip{brollOpen === 1 ? "" : "s"} we cut into your videos
+              {brollOpen} short clip{brollOpen === 1 ? "" : "s"} for your library and this week&apos;s videos
               {brollRedo > 0 ? `, ${brollRedo} to redo` : ""}
             </span>
           </span>

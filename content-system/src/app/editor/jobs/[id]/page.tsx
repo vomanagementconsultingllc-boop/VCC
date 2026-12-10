@@ -9,6 +9,7 @@ import { Badge, Card, CardTitle, PageHeader, buttonClass } from "@/components/ui
 import { startJob } from "@/app/actions/jobs";
 import { FORMATS, JOB_STATUS, formatDate, isOverdue, one } from "@/lib/labels";
 import { isUuid } from "@/lib/forms";
+import { EDITING_RULES } from "@/lib/editing-rules";
 import { formatBytes } from "@/lib/storage";
 import { SubmitCut } from "./submit-cut";
 
@@ -117,8 +118,31 @@ export default async function EditorJobPage({ params }: PageProps<"/editor/jobs/
 
         {job.style_notes && (
           <Card>
-            <CardTitle>Style notes</CardTitle>
+            <CardTitle>Editing notes for this video</CardTitle>
             <p className="whitespace-pre-wrap text-ink">{job.style_notes}</p>
+          </Card>
+        )}
+
+        {job.status !== "done" && (
+          <Card>
+            <CardTitle>This client&apos;s look</CardTitle>
+            <p className="mb-3 text-sm text-ink-2">
+              The inspiration sets the format. Fonts, colours and graphics come from here, and anything under NEVER
+              stays out even if the inspiration does it.
+            </p>
+            {job.house_kit ? (
+              <p className="whitespace-pre-wrap text-ink">{job.house_kit}</p>
+            ) : (
+              <p className="text-sm text-ink-2">No look saved for this client yet. Ask the team before choosing fonts or colours.</p>
+            )}
+            <details className="mt-4">
+              <summary className="cursor-pointer text-sm font-semibold text-ink">Rules for every edit</summary>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
+                {EDITING_RULES.map((rule) => (
+                  <li key={rule}>{rule}</li>
+                ))}
+              </ul>
+            </details>
           </Card>
         )}
 

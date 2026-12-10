@@ -12,6 +12,9 @@ export function ClientTabs({ clientId }: { clientId: string }) {
       <NavLink href={`${base}/voice`} className={tab} activeClassName={active}>
         Voice
       </NavLink>
+      <NavLink href={`${base}/look`} className={tab} activeClassName={active}>
+        Look
+      </NavLink>
       <NavLink href={`${base}/scripts`} className={tab} activeClassName={active}>
         Videos
       </NavLink>

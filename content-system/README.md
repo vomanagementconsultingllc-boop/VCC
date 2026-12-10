@@ -20,14 +20,22 @@ the same on a phone and on a desktop, guided by one cartoon character
 ("Reel", drawn once in `src/components/guide.tsx`) who talks in speech
 bubbles. Settings and sign out sit in a quiet link at the foot of the page.
 
+Each screen shows only the thing the client has to do next.
+
 1. **Plan.** On first sign-in Reel asks a questionnaire: the business, what
    to research, and in detail where they can film and what they film with.
+   Straight after it, before they reach their week, they are shown their
+   **b-roll library**: twelve all-purpose clips (working on a laptop, looking
+   stressed, walking in, ...) to film once, which any later video can cut to.
    After that, each week's videos appear here, each with its hook and a
    direct link to the video it is modelled on. The client reads their
    version and says yes or asks for changes.
-2. **Shoot.** Directions shot by shot (built around the places from the
-   questionnaire), the teleprompter, one upload box per shot, and the extra
-   b-roll clips. Each clip is checked as it lands and Reel says what to redo.
+2. **Shoot.** The script as one clean block with a **Copy script** button
+   (it pastes straight into any teleprompter app; the only words not spoken
+   are short cues in square brackets such as `[pause 2 seconds]`), how to
+   film it the way the inspiration is filmed, and one upload box per shot.
+   A video that is one person talking is one shot. Each clip is checked as it
+   lands and Reel says what to redo.
 3. **Finish.** The edit comes back. The client watches it, sends it back
    with what to fix or approves it, then downloads one or all.
 
@@ -43,6 +51,24 @@ The team side uses the same tab bar (`TopTabs` in `src/components/app-nav.tsx`).
    steps the client sees, with a "You" tag on the ones waiting on the team.
    The editing queue is one button away.
 3. **Research.** Videos that did unusually well, and the hook library.
+   "Break it down" has the researcher read a video once and save why it
+   works and how it is built, filmed and edited.
+
+Research and scripting are two separate steps. The script draft is written
+from the saved breakdown, so a video is never analysed twice, and the same
+draft writes the **editing notes**: they sit on the team-only side of the
+script, the client never sees them, and they go to the editor with the job.
+
+Each client has a **Look** tab: fonts, colours, graphics, and a NEVER list.
+The inspiration decides the format of a video; the look decides what stays
+the same in every one of that client's videos, and the NEVER list wins over
+the inspiration. A copy travels to the editor on each edit job, with the
+rules every edit follows (`src/lib/editing-rules.ts`).
+
+The writing, research and editing rules are Nathan's own playbook (his
+scriptwriting, inspo-remake and format-library skills) with everything that
+was about him swapped for the client's profile: `DRAFT_SYSTEM` and
+`BREAKDOWN_SYSTEM` in `src/lib/ai/scripts.ts`.
 
 Settings (admin only) and sign out are small links beside the logo.
 
@@ -123,11 +149,14 @@ Every AI call is logged with the client and a hash of the input (`ai_calls`).
 
 - **Script draft:** the hook, format, phrase bank, never-say list, topics to
   avoid, the client's offer, up to three of their posts, the source video's
-  transcript, and the team's brief. Not their name.
+  transcript and saved breakdown, where they can film, the titles of their
+  accepted b-roll, their look and NEVER list, and the team's brief. Not
+  their name.
 - **Voice profile:** the onboarding call transcript.
 - **B-roll review:** what the clip was meant to show, and six still frames
   taken from it in the client's browser. Not the video itself.
-- **Hook analysis:** a research video's transcript or caption. No client data.
+- **Research breakdown:** a research video's transcript or caption. No client
+  data. It works from the words only: it does not watch the video.
 
 An AI-written script is flagged before its words are saved, and the database
 refuses to send it to a client until someone on the team marks it reviewed.

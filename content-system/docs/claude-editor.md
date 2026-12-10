@@ -37,7 +37,7 @@ All requests send `Authorization: Bearer $VCC_EDITOR_KEY`.
 | Request | What it does |
 | --- | --- |
 | `GET /api/agent/jobs` | Open jobs assigned to this seat. |
-| `GET /api/agent/jobs/{id}` | The brief: script, shots, style notes, thread, and a 15-minute download link per raw clip. |
+| `GET /api/agent/jobs/{id}` | The brief: script, shots, the inspiration link, `job.style_notes` (how to cut this video to match it), `job.house_kit` (this client's fonts, colours, graphics and NEVER list), `editing_rules` (rules for every edit), the thread, and a 15-minute download link per raw clip and accepted b-roll clip. |
 | `POST /api/agent/jobs/{id}` `{"action":"start"}` | Marks the job in progress. |
 | `POST /api/agent/jobs/{id}` `{"action":"upload_url","file_name":"cut.mp4"}` | Returns `path` and `upload_url`. |
 | `PUT {upload_url}` with the file as the body | Uploads the cut. Send `Content-Type: video/mp4`. |

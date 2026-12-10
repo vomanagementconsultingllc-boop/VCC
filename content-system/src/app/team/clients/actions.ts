@@ -91,6 +91,28 @@ export async function saveVoiceProfile(_prev: ActionState, formData: FormData): 
   return { ok: "Voice profile saved." };
 }
 
+/** The client's look: what the editor keeps the same in every video, and what they must never do. */
+export async function saveEditKit(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireStaff();
+  const clientId = text(formData, "client_id");
+  if (!isUuid(clientId)) return { error: "Unknown client." };
+  const field = (name: string) => text(formData, name).slice(0, 4000);
+  const supabase = await createClient();
+  const { error } = await supabase.from("client_edit_kits").upsert({
+    client_id: clientId,
+    hard_nevers: field("hard_nevers"),
+    fonts: field("fonts"),
+    colors: field("colors"),
+    graphics: field("graphics"),
+    preferences: field("preferences"),
+    good_references: field("good_references"),
+    bad_references: field("bad_references"),
+  });
+  if (error) return { error: "Could not save the look. Try again." };
+  refresh();
+  return { ok: "Look saved. New edit jobs for this client will carry it." };
+}
+
 export async function addClientNote(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireStaff();
   const clientId = text(formData, "client_id");

@@ -131,6 +131,7 @@ export type Database = {
           due_date: string | null
           id: string
           instructions: string
+          library: boolean
           min_duration_seconds: number
           orientation: Database["public"]["Enums"]["shot_orientation"]
           reference_url: string
@@ -147,6 +148,7 @@ export type Database = {
           due_date?: string | null
           id?: string
           instructions?: string
+          library?: boolean
           min_duration_seconds?: number
           orientation?: Database["public"]["Enums"]["shot_orientation"]
           reference_url?: string
@@ -162,6 +164,7 @@ export type Database = {
           due_date?: string | null
           id?: string
           instructions?: string
+          library?: boolean
           min_duration_seconds?: number
           orientation?: Database["public"]["Enums"]["shot_orientation"]
           reference_url?: string
@@ -269,6 +272,51 @@ export type Database = {
             columns: ["uploaded_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      client_edit_kits: {
+        Row: {
+          bad_references: string
+          client_id: string
+          colors: string
+          fonts: string
+          good_references: string
+          graphics: string
+          hard_nevers: string
+          preferences: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bad_references?: string
+          client_id: string
+          colors?: string
+          fonts?: string
+          good_references?: string
+          graphics?: string
+          hard_nevers?: string
+          preferences?: string
+          updated_at?: string
+        }
+        Update: {
+          bad_references?: string
+          client_id?: string
+          colors?: string
+          fonts?: string
+          good_references?: string
+          graphics?: string
+          hard_nevers?: string
+          preferences?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_edit_kits_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: true
+            referencedRelation: "clients"
             referencedColumns: ["id"]
           },
         ]
@@ -548,6 +596,7 @@ export type Database = {
           due_date: string | null
           editor_id: string | null
           editor_notes: string
+          house_kit: string
           id: string
           revision_count: number
           script_id: string
@@ -569,6 +618,7 @@ export type Database = {
           due_date?: string | null
           editor_id?: string | null
           editor_notes?: string
+          house_kit?: string
           id?: string
           revision_count?: number
           script_id: string
@@ -589,6 +639,7 @@ export type Database = {
           due_date?: string | null
           editor_id?: string | null
           editor_notes?: string
+          house_kit?: string
           id?: string
           revision_count?: number
           script_id?: string
@@ -1091,10 +1142,13 @@ export type Database = {
       research_items: {
         Row: {
           added_by: string | null
+          analyzed_at: string | null
           captured_at: string
           comments: number | null
           creator_handle: string
           creator_median_views: number | null
+          editing_notes: string
+          filming_notes: string
           follower_count: number | null
           format_label: Database["public"]["Enums"]["video_format"] | null
           hook_text: string
@@ -1107,16 +1161,21 @@ export type Database = {
           source: string
           source_url: string
           status: Database["public"]["Enums"]["research_status"]
+          structure_notes: string
           transcript: string
           view_count: number
+          why_it_works: string
         }
         ComputedFields: never
         Insert: {
           added_by?: string | null
+          analyzed_at?: string | null
           captured_at?: string
           comments?: number | null
           creator_handle?: string
           creator_median_views?: number | null
+          editing_notes?: string
+          filming_notes?: string
           follower_count?: number | null
           format_label?: Database["public"]["Enums"]["video_format"] | null
           hook_text?: string
@@ -1129,15 +1188,20 @@ export type Database = {
           source?: string
           source_url: string
           status?: Database["public"]["Enums"]["research_status"]
+          structure_notes?: string
           transcript?: string
           view_count?: number
+          why_it_works?: string
         }
         Update: {
           added_by?: string | null
+          analyzed_at?: string | null
           captured_at?: string
           comments?: number | null
           creator_handle?: string
           creator_median_views?: number | null
+          editing_notes?: string
+          filming_notes?: string
           follower_count?: number | null
           format_label?: Database["public"]["Enums"]["video_format"] | null
           hook_text?: string
@@ -1150,8 +1214,10 @@ export type Database = {
           source?: string
           source_url?: string
           status?: Database["public"]["Enums"]["research_status"]
+          structure_notes?: string
           transcript?: string
           view_count?: number
+          why_it_works?: string
         }
         Relationships: [
           {

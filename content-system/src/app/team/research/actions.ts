@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { AiUnavailableError, aiConfigured } from "@/lib/ai/client";
-import { analyzeHook, draftScript, extractVoice } from "@/lib/ai/scripts";
+import { analyzeVideo, draftScript, extractVoice, type VideoBreakdown } from "@/lib/ai/scripts";
 import { fetchFirefliesTranscript, parseFirefliesId } from "@/lib/fireflies";
 import { shootingContext, type IntakeAnswers } from "@/lib/intake";
 import { pullTikTokOutliers } from "@/lib/research/apify";
@@ -32,12 +32,14 @@ export async function addResearchItem(_prev: ActionState, formData: FormData): P
 
   let hookText = text(formData, "hook_text");
   let format: Enums["video_format"] | null = null;
-  // Niche-level text only: no client data goes into this call.
-  if (!hookText && transcript && aiConfigured()) {
+  let breakdown: VideoBreakdown | null = null;
+  // The researcher's one pass over the video. Niche-level text only: no
+  // client data goes into this call.
+  if (transcript && aiConfigured()) {
     try {
-      const analysis = await analyzeHook({ userId: user.id, text: transcript });
-      hookText = analysis.hook_text;
-      format = analysis.video_format;
+      breakdown = await analyzeVideo({ userId: user.id, text: transcript });
+      hookText ||= breakdown.hook_text;
+      format = breakdown.video_format;
     } catch {
       // The item is still worth saving without it.
     }
@@ -56,10 +58,54 @@ export async function addResearchItem(_prev: ActionState, formData: FormData): P
     hook_text: hookText,
     format_label: format,
     niche_tags: tags(formData, "niche_tags"),
+    ...breakdownColumns(breakdown),
   });
   if (error) return { error: error.code === "23505" ? "That video is already on the board." : "Could not save. Try again." };
   refresh();
   return { ok: "Added to the board." };
+}
+
+function breakdownColumns(breakdown: VideoBreakdown | null) {
+  if (!breakdown) return {};
+  return {
+    why_it_works: breakdown.why_it_works,
+    structure_notes: breakdown.structure,
+    filming_notes: breakdown.filming,
+    editing_notes: breakdown.editing,
+    analyzed_at: new Date().toISOString(),
+  };
+}
+
+/**
+ * The research step for a video that is already on the board: read its
+ * transcript once and save why it works, how it is built, filmed and edited.
+ * Scripts written from it later reuse this instead of analysing it again.
+ */
+export async function breakDownResearchItem(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const user = await requireStaff();
+  const id = text(formData, "item_id");
+  if (!isUuid(id)) return { error: "Unknown video." };
+  const supabase = await createClient();
+  const { data: item } = await supabase.from("research_items").select("id, transcript, hook_text, format_label").eq("id", id).maybeSingle();
+  if (!item) return { error: "This video is no longer on the board." };
+  if (!item.transcript.trim()) return { error: "There is no transcript or caption to read. Paste one in first." };
+  let breakdown: VideoBreakdown;
+  try {
+    breakdown = await analyzeVideo({ userId: user.id, text: item.transcript });
+  } catch (error) {
+    return { error: aiMessage(error, "Could not break this one down. Try again.") };
+  }
+  const { error } = await supabase
+    .from("research_items")
+    .update({
+      ...breakdownColumns(breakdown),
+      hook_text: item.hook_text || breakdown.hook_text,
+      format_label: item.format_label ?? breakdown.video_format,
+    })
+    .eq("id", id);
+  if (error) return { error: "Broken down, but it could not be saved." };
+  refresh();
+  return { ok: "Done. The breakdown is saved on this video." };
 }
 
 export async function setResearchStatus(formData: FormData): Promise<void> {
@@ -265,6 +311,19 @@ export async function pickHook(formData: FormData): Promise<void> {
   refresh();
 }
 
+function editKitText(kit: { fonts: string; colors: string; graphics: string; hard_nevers: string; preferences: string } | null): string {
+  if (!kit) return "";
+  return [
+    kit.hard_nevers.trim() && `NEVER, whatever the inspiration does:\n${kit.hard_nevers.trim()}`,
+    kit.fonts.trim() && `Fonts: ${kit.fonts.trim()}`,
+    kit.colors.trim() && `Colours: ${kit.colors.trim()}`,
+    kit.graphics.trim() && `Graphics: ${kit.graphics.trim()}`,
+    kit.preferences.trim() && `Preferences (the inspiration wins if they clash):\n${kit.preferences.trim()}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 export async function draftWithAi(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireStaff();
   const scriptId = text(formData, "script_id");
@@ -275,14 +334,22 @@ export async function draftWithAi(_prev: ActionState, formData: FormData): Promi
   if (script.stage !== "research" && script.stage !== "scripted") return { error: "Only a draft can be rewritten by AI." };
   if (!script.hook.trim()) return { error: "Pick or write a hook first. The draft is built from it." };
 
-  const [{ data: voice }, { data: internal }, { data: existingShots }, { data: intake }] = await Promise.all([
+  const [{ data: voice }, { data: internal }, { data: existingShots }, { data: intake }, { data: library }, { data: kit }] = await Promise.all([
     supabase.from("voice_profiles").select("phrases_use, phrases_never, topics_avoid, offer, example_posts").eq("client_id", script.client_id).maybeSingle(),
-    supabase.from("script_internal").select("source_research_item_id").eq("script_id", scriptId).maybeSingle(),
+    supabase.from("script_internal").select("source_research_item_id, internal_notes").eq("script_id", scriptId).maybeSingle(),
     supabase.from("shots").select("id").eq("script_id", scriptId),
     supabase.from("client_intake").select("answers").eq("client_id", script.client_id).maybeSingle(),
+    supabase.from("broll_requests").select("title").eq("client_id", script.client_id).eq("status", "accepted").order("sort_order"),
+    supabase.from("client_edit_kits").select("fonts, colors, graphics, hard_nevers, preferences").eq("client_id", script.client_id).maybeSingle(),
   ]);
+  // The research step already broke the source down; the script is written
+  // from that saved answer, so the video is never analysed twice.
   const { data: source } = internal?.source_research_item_id
-    ? await supabase.from("research_items").select("transcript").eq("id", internal.source_research_item_id).maybeSingle()
+    ? await supabase
+        .from("research_items")
+        .select("transcript, why_it_works, structure_notes, filming_notes, editing_notes")
+        .eq("id", internal.source_research_item_id)
+        .maybeSingle()
     : { data: null };
 
   let draft;
@@ -301,6 +368,16 @@ export async function draftWithAi(_prev: ActionState, formData: FormData): Promi
       brief: text(formData, "brief"),
       // Where and how this client can film, from their questionnaire, so the shots fit their real places.
       shootingContext: shootingContext(intake?.answers as IntakeAnswers | undefined),
+      breakdown: source
+        ? {
+            whyItWorks: source.why_it_works,
+            structure: source.structure_notes,
+            filming: source.filming_notes,
+            editing: source.editing_notes,
+          }
+        : undefined,
+      brollOnFile: (library ?? []).map((b) => b.title),
+      editKit: editKitText(kit),
     });
   } catch (error) {
     return { error: aiMessage(error, "The draft failed. Try again, or write it by hand.") };
@@ -308,7 +385,23 @@ export async function draftWithAi(_prev: ActionState, formData: FormData): Promi
 
   // Mark it as an unreviewed AI draft BEFORE the words land: the database
   // then refuses to send it to the client until someone reviews it.
-  await supabase.from("script_internal").update({ ai_drafted: true, reviewed_by: null, reviewed_at: null }).eq("script_id", scriptId);
+  // The editor's notes come out of the same draft and stay on the team-only
+  // side of the script, so the client never sees them and nothing is
+  // researched twice. Anything only the client can confirm is left for the
+  // reviewer.
+  const toCheck = draft.facts_to_check.filter((fact) => fact.trim()).slice(0, 10);
+  const checkNote = toCheck.length ? `Check with the client before sending:\n${toCheck.map((fact) => `- ${fact.trim()}`).join("\n")}` : "";
+  const keptNotes = (internal?.internal_notes ?? "").replace(/\n*Check with the client before sending:[\s\S]*$/, "").trim();
+  await supabase
+    .from("script_internal")
+    .update({
+      ai_drafted: true,
+      reviewed_by: null,
+      reviewed_at: null,
+      style_notes: draft.editing_notes.trim(),
+      internal_notes: [keptNotes, checkNote].filter(Boolean).join("\n\n"),
+    })
+    .eq("script_id", scriptId);
   const { error } = await supabase
     .from("scripts")
     .update({ title: draft.title.slice(0, 200), hook: draft.hook, body: draft.body, stage: "scripted" })
@@ -330,7 +423,11 @@ export async function draftWithAi(_prev: ActionState, formData: FormData): Promi
     );
   }
   refresh();
-  return { ok: "Draft written. Read it, edit it, then mark it reviewed before sending." };
+  return {
+    ok: toCheck.length
+      ? "Draft and editing notes written. There are facts to check with the client in your notes. Read it, then mark it reviewed before sending."
+      : "Draft and editing notes written. Read it, edit it, then mark it reviewed before sending.",
+  };
 }
 
 export async function markReviewed(formData: FormData): Promise<void> {

@@ -285,6 +285,12 @@ export async function seed(db: Db) {
       clientId,
       JSON.stringify({ locations: `PRIVATE shop floor ${label}` }),
     ]);
+    // Each client's look: what the editor keeps the same in every video.
+    await db.query("insert into public.client_edit_kits (client_id, fonts, hard_nevers) values ($1, $2, $3)", [
+      clientId,
+      `Font ${label}`,
+      `PRIVATE never ${label}`,
+    ]);
   }
 
   // --- Steps 6 and 7: a posted video per client. (Notifications are created by triggers during the seed above.)

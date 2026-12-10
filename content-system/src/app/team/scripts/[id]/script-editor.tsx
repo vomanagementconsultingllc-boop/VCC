@@ -290,7 +290,10 @@ export function ScriptEditor({ initial, neverSay }: { initial: EditorScript; nev
           <Field label="Internal notes" hint="The client never sees these.">
             <Textarea value={internalNotes} onChange={(e) => touch(setInternalNotes)(e.target.value)} />
           </Field>
-          <Field label="Style notes for the editor" hint="Sent to the editor with the footage.">
+          <Field
+            label="Editing notes (editor only)"
+            hint="The client never sees these. The AI draft writes them from the inspiration; they go to the editor with the footage."
+          >
             <Textarea value={styleNotes} onChange={(e) => touch(setStyleNotes)(e.target.value)} />
           </Field>
         </div>

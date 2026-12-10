@@ -98,7 +98,10 @@ export default async function ClientBrollPage({ params }: PageProps<"/team/clien
             const earlier = submissions?.filter((s) => s.request_id === r.id && s.superseded).length ?? 0;
             return (
               <Card key={r.id}>
-                <CardTitle action={<Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>}>{r.title}</CardTitle>
+                <CardTitle action={<Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>}>
+                  {r.title}
+                  {r.library && <span className="ml-2 align-middle text-sm font-normal text-ink-2">· library</span>}
+                </CardTitle>
                 {r.instructions && <p className="mb-3 whitespace-pre-wrap text-sm text-ink-2">{r.instructions}</p>}
                 <p className="mb-4 text-xs text-ink-3">
                   {r.orientation === "portrait" ? "Upright" : "Sideways"} · at least {r.min_duration_seconds}s

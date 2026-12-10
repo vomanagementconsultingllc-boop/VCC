@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { EDITING_RULES } from "@/lib/editing-rules";
 import { z } from "zod";
 import { editorFromRequest } from "@/lib/agent-auth";
 import { isUuid } from "@/lib/forms";
@@ -24,7 +25,7 @@ export async function GET(request: Request, { params }: RouteContext<"/api/agent
 
   const { data: job } = await supabase
     .from("edit_jobs")
-    .select("id, script_id, client_id, status, due_date, revision_count, client_label, style_notes")
+    .select("id, script_id, client_id, status, due_date, revision_count, client_label, style_notes, house_kit")
     .eq("id", id)
     .maybeSingle();
   if (!job) return Response.json({ error: "Job not found." }, { status: 404 });
@@ -106,8 +107,12 @@ export async function GET(request: Request, { params }: RouteContext<"/api/agent
       due_date: job.due_date,
       revision_count: job.revision_count,
       client_label: job.client_label,
+      // How to cut THIS video to match its inspiration (written with the script).
       style_notes: job.style_notes,
+      // What never changes for this client: fonts, colours, graphics, and the NEVER list.
+      house_kit: job.house_kit,
     },
+    editing_rules: EDITING_RULES,
     script: script ?? null,
     shots: shots ?? [],
     footage,

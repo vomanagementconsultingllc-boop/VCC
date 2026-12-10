@@ -102,7 +102,10 @@ export async function submitIntake(_prev: ActionState, formData: FormData): Prom
   const missing = missingRequired(answers);
   if (missing.length) return { error: `I still need: ${missing.map((f) => f.label.replace(/\?$/, "")).join("; ")}.` };
   const supabase = await createClient();
+  const { data: before } = await supabase.from("client_intake").select("completed_at").maybeSingle();
   const { error } = await supabase.rpc("submit_intake", { p_answers: answers });
   if (error) return { error: "Could not save your answers. Try again." };
-  redirect("/portal");
+  // First time through, the next stop is their b-roll library (the answers
+  // just created it). Someone updating their answers goes back to their week.
+  redirect(before?.completed_at ? "/portal" : "/portal/welcome/library");
 }
