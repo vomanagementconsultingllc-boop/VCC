@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { CopyButton } from "@/components/copy-button";
 import { Guide } from "@/components/guide";
+import { InspoWatch } from "@/components/inspo-player";
 import { Teleprompter } from "@/components/teleprompter";
 import { UploadSlot, type SlotUpload } from "@/components/upload-slot";
 import { describeFlag } from "@/lib/footage/checks";
@@ -88,14 +89,9 @@ export default async function PortalScriptPage({ params }: PageProps<"/portal/sc
             Does this sound like you? Watch the inspiration, read your version, then say yes or tell me what to change.
           </Guide>
           {script.inspo_url && (
-            <a
-              href={script.inspo_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mb-4 inline-flex min-h-11 items-center rounded-full border border-ink/15 px-5 text-sm font-semibold text-ink"
-            >
-              Watch the inspiration ↗
-            </a>
+            <div className="mb-4">
+              <InspoWatch url={script.inspo_url} />
+            </div>
           )}
           <p className="mb-5 whitespace-pre-wrap text-lg leading-relaxed text-ink" data-testid="script-to-approve">
             {spoken}

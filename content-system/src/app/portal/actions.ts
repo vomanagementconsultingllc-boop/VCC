@@ -109,3 +109,41 @@ export async function submitIntake(_prev: ActionState, formData: FormData): Prom
   // just created it). Someone updating their answers goes back to their week.
   redirect(before?.completed_at ? "/portal" : "/portal/welcome/library");
 }
+
+/**
+ * "Add inspo": the client wants their own version of this video. The database
+ * function checks the video was sent to them, starts the script for the team
+ * and tells the team.
+ */
+export async function addInspo(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireClient();
+  const id = text(formData, "inspo_id");
+  if (!isUuid(id)) return { error: "Unknown video." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("client_add_inspo", { p_inspo_id: id });
+  if (error) return { error: "Could not add that one. Try again." };
+  redirect(await nextInspoPath(supabase));
+}
+
+/** "Not for me": takes the video off their list. */
+export async function passInspo(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireClient();
+  const id = text(formData, "inspo_id");
+  if (!isUuid(id)) return { error: "Unknown video." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("client_pass_inspo", { p_inspo_id: id });
+  if (error) return { error: "Could not do that. Try again." };
+  redirect(await nextInspoPath(supabase));
+}
+
+/** After a choice, go straight to the next video still to look at, or back to Plan. */
+async function nextInspoPath(supabase: Awaited<ReturnType<typeof createClient>>): Promise<string> {
+  const { data } = await supabase
+    .from("client_inspos")
+    .select("id")
+    .eq("status", "suggested")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return data ? `/portal/inspo/${data.id}` : "/portal";
+}

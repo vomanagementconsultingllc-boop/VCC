@@ -38,9 +38,16 @@ describe("the footage bucket", () => {
   });
 
   it("lets a client see only files under their own client id", async () => {
-    const rows = await asUser(db, fx.userA, (s) => s.query<{ name: string }>("select name from storage.objects"));
+    const rows = await asUser(db, fx.userA, (s) =>
+      s.query<{ bucket_id: string; name: string }>("select bucket_id, name from storage.objects"),
+    );
     expect(rows.length).toBeGreaterThan(0);
-    for (const row of rows) expect(row.name.startsWith(`${fx.clientA}/`)).toBe(true);
+    // Across every bucket: their own files, plus the one picture of a public
+    // video that was sent to them to pick from (see inspos.test.ts).
+    for (const row of rows) {
+      if (row.bucket_id === "inspo-thumbs") expect(row.name).toBe(`${fx.outlier}.jpg`);
+      else expect(row.name.startsWith(`${fx.clientA}/`)).toBe(true);
+    }
   });
 
   it("accepts a client upload only into their own script while it is waiting for footage", async () => {

@@ -15,6 +15,7 @@ const CLIENT_TABLES = [
   "client_financials",
   "client_intake",
   "client_edit_kits",
+  "client_inspos",
   "scripts",
   "script_internal",
   "shots",

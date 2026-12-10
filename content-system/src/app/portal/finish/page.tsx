@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { CopyButton } from "@/components/copy-button";
 import { DownloadAll } from "@/components/download-all";
+import { InspoWatch } from "@/components/inspo-player";
 import { Guide } from "@/components/guide";
 import { Badge, Eyebrow, Field, Select, Textarea, buttonClass } from "@/components/ui";
 import { one } from "@/lib/labels";
@@ -56,12 +57,12 @@ export default async function FinishPage() {
               <a href={`/api/media/deliverable/${video.id}`} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary")}>
                 Watch the edit
               </a>
-              {script?.inspo_url && (
-                <a href={script.inspo_url} target="_blank" rel="noopener noreferrer" className={buttonClass("ghost")}>
-                  Compare with the inspiration ↗
-                </a>
-              )}
             </div>
+            {script?.inspo_url && (
+              <div className="mt-3">
+                <InspoWatch url={script.inspo_url} label="Compare with the inspiration" />
+              </div>
+            )}
             <ActionForm action={approveVideo} className="mt-4">
               <input type="hidden" name="deliverable_id" value={video.id} />
               <SubmitButton pendingLabel="Approving…" className="w-full">

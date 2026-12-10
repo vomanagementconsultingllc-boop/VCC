@@ -351,6 +351,87 @@ export type Database = {
           },
         ]
       }
+      client_inspos: {
+        Row: {
+          caption: string
+          client_id: string
+          created_at: string
+          creator_handle: string
+          decided_at: string | null
+          hook_text: string
+          id: string
+          platform: string
+          research_item_id: string | null
+          script_id: string | null
+          sent_by: string | null
+          source_url: string
+          status: string
+          thumb_path: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string
+          client_id: string
+          created_at?: string
+          creator_handle?: string
+          decided_at?: string | null
+          hook_text?: string
+          id?: string
+          platform: string
+          research_item_id?: string | null
+          script_id?: string | null
+          sent_by?: string | null
+          source_url: string
+          status?: string
+          thumb_path?: string | null
+        }
+        Update: {
+          caption?: string
+          client_id?: string
+          created_at?: string
+          creator_handle?: string
+          decided_at?: string | null
+          hook_text?: string
+          id?: string
+          platform?: string
+          research_item_id?: string | null
+          script_id?: string | null
+          sent_by?: string | null
+          source_url?: string
+          status?: string
+          thumb_path?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_inspos_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_inspos_research_item_id_fkey"
+            columns: ["research_item_id"]
+            isOneToOne: false
+            referencedRelation: "research_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "client_inspos_script_id_client_id_fkey"
+            columns: ["script_id", "client_id"]
+            isOneToOne: false
+            referencedRelation: "scripts"
+            referencedColumns: ["id", "client_id"]
+          },
+          {
+            foreignKeyName: "client_inspos_sent_by_fkey"
+            columns: ["sent_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       client_intake: {
         Row: {
           answers: NonNullable<Json>
@@ -1162,6 +1243,7 @@ export type Database = {
           source_url: string
           status: Database["public"]["Enums"]["research_status"]
           structure_notes: string
+          thumb_path: string | null
           transcript: string
           view_count: number
           why_it_works: string
@@ -1189,6 +1271,7 @@ export type Database = {
           source_url: string
           status?: Database["public"]["Enums"]["research_status"]
           structure_notes?: string
+          thumb_path?: string | null
           transcript?: string
           view_count?: number
           why_it_works?: string
@@ -1215,6 +1298,7 @@ export type Database = {
           source_url?: string
           status?: Database["public"]["Enums"]["research_status"]
           structure_notes?: string
+          thumb_path?: string | null
           transcript?: string
           view_count?: number
           why_it_works?: string
@@ -1703,10 +1787,12 @@ export type Database = {
       }
     }
     Functions: {
+      announce_inspos: { Args: { p_client_id: string }; Returns: undefined }
       approve_cut: {
         Args: { p_caption: string; p_job_id: string }
         Returns: string
       }
+      client_add_inspo: { Args: { p_inspo_id: string }; Returns: string }
       client_approve_script: {
         Args: { p_script_id: string }
         Returns: undefined
@@ -1727,6 +1813,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      client_pass_inspo: { Args: { p_inspo_id: string }; Returns: undefined }
       client_request_changes: {
         Args: { p_comment: string; p_script_id: string }
         Returns: undefined

@@ -9,6 +9,8 @@ import { analyzeVideo, draftScript, extractVoice, type VideoBreakdown } from "@/
 import { fetchFirefliesTranscript, parseFirefliesId } from "@/lib/fireflies";
 import { shootingContext, type IntakeAnswers } from "@/lib/intake";
 import { pullTikTokOutliers } from "@/lib/research/apify";
+import { ensureThumb } from "@/lib/research/thumbs";
+import { videoRef } from "@/lib/research/video-ref";
 import { intOrNull, isUuid, tags, text, type ActionState } from "@/lib/forms";
 import type { Database } from "@/lib/database.types";
 
@@ -45,10 +47,12 @@ export async function addResearchItem(_prev: ActionState, formData: FormData): P
     }
   }
 
+  // The link itself says which platform it is on; the dropdown is the fallback.
+  const detected = videoRef(url).platform;
   const supabase = await createClient();
-  const { error } = await supabase.from("research_items").insert({
+  const { data: added, error } = await supabase.from("research_items").insert({
     source_url: url,
-    platform: PLATFORMS.includes(platform) ? platform : "other",
+    platform: detected !== "other" ? detected : PLATFORMS.includes(platform) ? platform : "other",
     creator_handle: text(formData, "creator_handle").replace(/^@/, ""),
     follower_count: intOrNull(formData, "follower_count"),
     view_count: views,
@@ -59,10 +63,14 @@ export async function addResearchItem(_prev: ActionState, formData: FormData): P
     format_label: format,
     niche_tags: tags(formData, "niche_tags"),
     ...breakdownColumns(breakdown),
-  });
-  if (error) return { error: error.code === "23505" ? "That video is already on the board." : "Could not save. Try again." };
+  }).select("id, source_url, thumb_path").single();
+  if (error || !added) {
+    return { error: error?.code === "23505" ? "That video is already on the board." : "Could not save. Try again." };
+  }
+  // Best effort: fetch the video's picture now so the board and the client's grid show it.
+  const { thumbPath } = await ensureThumb(supabase, added);
   refresh();
-  return { ok: "Added to the board." };
+  return { ok: thumbPath ? "Added to the board." : "Added to the board. No picture came with it; add one on its card." };
 }
 
 function breakdownColumns(breakdown: VideoBreakdown | null) {

@@ -27,9 +27,13 @@ Each screen shows only the thing the client has to do next.
    Straight after it, before they reach their week, they are shown their
    **b-roll library**: twelve all-purpose clips (working on a laptop, looking
    stressed, walking in, ...) to film once, which any later video can cut to.
-   After that, each week's videos appear here, each with its hook and a
-   direct link to the video it is modelled on. The client reads their
-   version and says yes or asks for changes.
+   After that, two things can appear here. **Videos to pick from**: a grid
+   of thumbnails of researched videos. Tapping one plays it inside the app
+   (the platform's own player, in a frame that cannot open other sites),
+   shows its caption, and offers **Add inspo** or "Not for me". Each one
+   they add starts a video for the team to write. And **scripts to say yes
+   to**: each with its hook and the inspiration playable in place. The
+   client reads their version and says yes or asks for changes.
 2. **Shoot.** The script as one clean block with a **Copy script** button
    (it pastes straight into any teleprompter app; the only words not spoken
    are short cues in square brackets such as `[pause 2 seconds]`), how to
@@ -72,7 +76,13 @@ was about him swapped for the client's profile: `DRAFT_SYSTEM` and
 
 Settings (admin only) and sign out are small links beside the logo.
 
-The team plans a client's week with one button on that client's Videos tab:
+To let a client choose their own inspiration, use **Send videos to pick
+from** on that client's Videos tab (the 12 best research videos for their
+niches) or **Send as inspo** on a single research card. Only public facts
+about each video are copied to the client (link, creator, caption, picture);
+the notes on why it worked stay with the team.
+
+The team can also plan a client's week with one button on that client's Videos tab:
 seven drafts from the best proven hooks the client has not used, each
 carrying its inspiration link through to the client, the editor and the
 Claude editing API.
@@ -103,8 +113,11 @@ expire after 15 minutes. Every link issued is written to the audit log.
    - set the Magic Link and Invite email templates to the two files in
      `supabase/templates/` (they link to `/auth/confirm`)
    - add custom SMTP (Resend works) so sign-in emails are delivered reliably
-3. **Environment.** Copy `.env.example` to `.env.local` (and into Vercel).
-   Only the three Supabase values and the site URL are required to start.
+3. **Environment.** Copy `.env.example` to `.env.local`, and set the same
+   values on the host. Only the three Supabase values and the site URL are
+   required to start. On Netlify this app is its own project, separate from
+   the marketing site: `netlify.toml` in this folder holds its build
+   settings, and the values are set in that project's environment variables.
 4. **First admin.** `npm run bootstrap-admin -- you@example.com "Your Name"`,
    then sign in at `/login`. Invite everyone else from Settings and from each
    client's page.
@@ -166,6 +179,9 @@ refuses to send it to a client until someone on the team marks it reviewed.
 Built and tested locally, but these integrations have not been exercised
 against real accounts. Check each once before relying on it:
 
+- Playing TikTok, Instagram and YouTube videos in the in-app frame, and
+  fetching their pictures (TikTok and YouTube hand one over; for Instagram
+  paste the image address with "Add picture" on the research card)
 - Apify research pull (actor input and output field names)
 - Fireflies transcript import
 - Resend email delivery and the Inngest schedules

@@ -1,5 +1,11 @@
 /** Private buckets. Nothing in them is ever public; access is by signed URL only. */
-export const BUCKETS = { footage: "footage", deliverables: "deliverables", broll: "broll" } as const;
+export const BUCKETS = {
+  footage: "footage",
+  deliverables: "deliverables",
+  broll: "broll",
+  /** Pictures of public research videos. Not client data. */
+  inspoThumbs: "inspo-thumbs",
+} as const;
 
 /** Every media link we hand out stops working after 15 minutes. */
 export const SIGNED_URL_SECONDS = 15 * 60;

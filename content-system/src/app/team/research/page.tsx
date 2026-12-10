@@ -5,7 +5,9 @@ import { ActionForm, SubmitButton } from "@/components/action-form";
 import { Badge, ButtonLink, Card, CardTitle, EmptyState, Field, Input, PageHeader, Select, Textarea, buttonClass } from "@/components/ui";
 import { FORMATS, formatDate } from "@/lib/labels";
 import { OUTLIER_RATIO } from "@/lib/research/metrics";
+import { signedThumbs } from "@/lib/research/thumbs";
 import { addResearchItem, breakDownResearchItem, pullNiche, saveHook, setResearchStatus, turnIntoScript } from "./actions";
+import { sendInspo, setThumbFromUrl } from "./inspo-actions";
 
 export const metadata: Metadata = { title: "Research" };
 
@@ -32,6 +34,7 @@ export default async function ResearchPage({ searchParams }: PageProps<"/team/re
     query,
     supabase.from("clients").select("id, name, business, niche_tags").neq("status", "offboarded").order("business"),
   ]);
+  const thumbs = await signedThumbs(supabase, (items ?? []).map((item) => item.thumb_path));
   // Niches come from client tags only: research is pulled per niche, never per client.
   const niches = [...new Set((clients ?? []).flatMap((c) => c.niche_tags))].sort();
 
@@ -88,6 +91,22 @@ export default async function ResearchPage({ searchParams }: PageProps<"/team/re
               const ratio = item.performance_ratio == null ? null : Number(item.performance_ratio);
               return (
                 <Card key={item.id}>
+                  <div className="flex gap-4">
+                    <a
+                      href={item.source_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative hidden aspect-[9/16] w-24 shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-surface-2 sm:block"
+                      aria-label="Watch the video"
+                    >
+                      {item.thumb_path && thumbs.get(item.thumb_path) ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={thumbs.get(item.thumb_path)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                      ) : (
+                        <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-xs text-ink-3">No picture yet</span>
+                      )}
+                    </a>
+                    <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <p className="font-semibold text-ink">
@@ -151,8 +170,40 @@ export default async function ResearchPage({ searchParams }: PageProps<"/team/re
                       <p className="mt-1 whitespace-pre-wrap text-sm text-ink-2">{item.transcript}</p>
                     </details>
                   )}
+                    </div>
+                  </div>
 
                   <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+                    <ActionForm action={sendInspo} className="space-y-2">
+                      <input type="hidden" name="item_id" value={item.id} />
+                      <Select name="client_id" aria-label="Client" defaultValue="">
+                        <option value="" disabled>
+                          Let a client pick it…
+                        </option>
+                        {clients?.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.business || c.name}
+                          </option>
+                        ))}
+                      </Select>
+                      <SubmitButton variant="secondary" pendingLabel="Sending…">
+                        Send as inspo
+                      </SubmitButton>
+                    </ActionForm>
+                    {!item.thumb_path && (
+                      <ActionForm action={setThumbFromUrl} className="space-y-2">
+                        <input type="hidden" name="item_id" value={item.id} />
+                        <Input
+                          name="image_url"
+                          type="url"
+                          aria-label="Picture link"
+                          placeholder="Picture link (copy image address from the post)"
+                        />
+                        <SubmitButton variant="secondary" pendingLabel="Saving…">
+                          Add picture
+                        </SubmitButton>
+                      </ActionForm>
+                    )}
                     <ActionForm action={turnIntoScript} className="space-y-2">
                       <input type="hidden" name="item_id" value={item.id} />
                       <Select name="client_id" aria-label="Client" defaultValue="">

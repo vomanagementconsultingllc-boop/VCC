@@ -293,6 +293,22 @@ export async function seed(db: Db) {
     ]);
   }
 
+  // --- Inspiration picker: one researched video sent to each client, each with its own stored picture.
+  const inspo = { inspoA: randomUUID(), inspoB: randomUUID() };
+  for (const [inspoId, clientId, itemId, n] of [
+    [inspo.inspoA, ids.clientA, research.outlier, 1],
+    [inspo.inspoB, ids.clientB, research.staleOutlier, 2],
+  ] as const) {
+    const thumb = `${itemId}.jpg`;
+    await db.query("insert into storage.objects (bucket_id, name) values ('inspo-thumbs', $1)", [thumb]);
+    await db.query("update public.research_items set thumb_path = $2 where id = $1", [itemId, thumb]);
+    await db.query(
+      `insert into public.client_inspos (id, client_id, research_item_id, source_url, platform, creator_handle, caption, hook_text, thumb_path, sent_by)
+       values ($1, $2, $3, $4, 'tiktok', $5, $6, 'Nobody tells you this', $7, null)`,
+      [inspoId, clientId, itemId, `https://example.test/v/${tag}-${n}`, `creator${n}`, `PRIVATE pick ${n}`, thumb],
+    );
+  }
+
   // --- Steps 6 and 7: a posted video per client. (Notifications are created by triggers during the seed above.)
   for (const [clientId, deliverableId] of [[ids.clientA, edit.deliverableA], [ids.clientB, edit.deliverableB]] as const) {
     await db.query(
@@ -301,7 +317,7 @@ export async function seed(db: Db) {
     );
   }
 
-  return { ...ids, ...scripts, ...shoot, ...edit, ...research, ...broll, tag };
+  return { ...ids, ...scripts, ...shoot, ...edit, ...research, ...broll, ...inspo, tag };
 }
 
 export function footagePath(clientId: string, scriptId: string, shotId: string, uploadId: string) {
@@ -323,6 +339,9 @@ export async function cleanup(db: Db, fx: Fixture) {
   for (const clientId of clientIds) {
     await db.query("delete from storage.objects where name like $1", [`${clientId}/%`]);
   }
+  await db.query("delete from storage.objects where bucket_id = 'inspo-thumbs' and name = any($1::text[])", [
+    [`${fx.outlier}.jpg`, `${fx.staleOutlier}.jpg`],
+  ]);
   await db.query("delete from public.clients where id = any($1::uuid[])", [clientIds]);
   await db.query("delete from public.hooks where id = any($1::uuid[])", [[fx.hook, fx.spareHook]]);
   await db.query("delete from public.research_items where id = any($1::uuid[])", [[fx.outlier, fx.staleOutlier]]);
