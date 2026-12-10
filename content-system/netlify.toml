@@ -1,0 +1,18 @@
+# Netlify settings for the content system app. This is a separate Netlify
+# project from the marketing site (which uses the netlify.toml at the repo
+# root). If this project is connected to Git, set its base directory to
+# content-system so this file is the one that applies.
+#
+# Keys and other settings are set in the Netlify project, never in this file.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Runs the app as an app (server pages, the sign-in gate, API routes). Without
+# it Netlify would publish the build folder as plain files. Not pinned in
+# package.json on purpose: Netlify installs the current version on each build.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
