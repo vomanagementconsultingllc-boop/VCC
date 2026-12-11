@@ -117,6 +117,13 @@
   .feature .nums div { padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
   .feature .nums b { display: block; font-size: 28px; letter-spacing: -.02em; }
   .feature .nums span { font-size: 14px; color: var(--muted); }
+  .near-proof { margin: 16px 0 14px; }
+  .near-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .near-grid figure { margin: 0; }
+  .near-grid img { display: block; width: 100%; height: 132px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .near-grid figcaption { margin-top: 4px; font-size: 13px; color: var(--muted); }
+  .near-grid figcaption b { color: var(--ink); font-size: 15px; }
+  .near-cap { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
   .wall { columns: 3 220px; column-gap: 14px; margin-top: 28px; }
   .wall figure { break-inside: avoid; margin: 0 0 14px; }
   .wall img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 26px rgba(0,0,0,.07); }
@@ -152,9 +159,9 @@
 <main>
   <div class="wrap hero">
     <div class="hero-copy">
-      <p class="pill">Most AI editors make slop.</p>
-      <h1>Never edit a video again.</h1>
-      <p class="lead">Drag in a raw video. Get back a finished video, cut only in the viral formats behind my 1.5M views.</p>
+      <p class="pill">Real results from my own analytics</p>
+      <h1>Get the formats behind my 1.5M views.</h1>
+      <p class="lead">Send a raw video. Get it back cut in the same viral formats, without opening an editing app.</p>
     </div>
     <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Videos my AI editor cut">
       <div class="slides">
@@ -183,6 +190,16 @@
       <!-- Landing video. Set data-youtube to the YouTube video id (unlisted is fine).
            With no id the box is left out on the live site, so the page never shows an empty player. -->
       <div class="vid" id="vid" data-youtube="7pjbRWy2W0s" hidden></div>
+      <!-- Proof next to the buy button: screenshots from Nathan's own analytics. -->
+      <div class="near-proof">
+        <div class="near-grid">
+          <figure><img src="/studio/img/proof/01.jpg" width="640" height="675" decoding="async" alt="TikTok analytics: 591.3K video views"><figcaption><b>591.3K</b> views, TikTok</figcaption></figure>
+          <figure><img src="/studio/img/proof/02.jpg" width="640" height="524" decoding="async" alt="TikTok analytics: 318.1K video views"><figcaption><b>318.1K</b> views, TikTok</figcaption></figure>
+          <figure><img src="/studio/img/proof/03.jpg" width="640" height="910" decoding="async" alt="Instagram insights: 216,751 views"><figcaption><b>216,751</b> views, Instagram</figcaption></figure>
+          <figure><img src="/studio/img/proof/04.jpg" width="640" height="556" decoding="async" alt="TikTok analytics: 205.6K video views"><figcaption><b>205.6K</b> views, TikTok</figcaption></figure>
+        </div>
+        <p class="near-cap">Screenshots from my own TikTok and Instagram analytics.</p>
+      </div>
       <div class="buybox">
         <div class="line"><span class="big">$97</span><span class="after" id="after">until Dec 30. Then $194.</span></div>
         <p class="clock" id="clock" hidden></p>
@@ -200,6 +217,24 @@
       </div>
     </div>
   </div>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Real results</p>
+      <h2>Over 1.5M views from my AI framework.</h2>
+      <div class="wall">
+        <figure><img src="/studio/img/proof/01.jpg" width="640" height="675" loading="lazy" decoding="async" alt="TikTok analytics: 591.3K views, 69K likes, 10K comments, 30K shares"></figure>
+        <figure><img src="/studio/img/proof/02.jpg" width="640" height="524" loading="lazy" decoding="async" alt="TikTok analytics: 318.1K views, 50K likes, 13K shares"></figure>
+        <figure><img src="/studio/img/proof/03.jpg" width="640" height="910" loading="lazy" decoding="async" alt="Instagram reel insights: 216,751 views and 169,797 accounts reached"></figure>
+        <figure><img src="/studio/img/proof/04.jpg" width="640" height="556" loading="lazy" decoding="async" alt="TikTok analytics: 205.6K views, 32K likes, 5,004 shares"></figure>
+        <figure><img src="/studio/img/proof/05.jpg" width="640" height="549" loading="lazy" decoding="async" alt="TikTok analytics: 135.3K views, 17K likes, 3,576 shares"></figure>
+        <figure><img src="/studio/img/proof/06.jpg" width="640" height="244" loading="lazy" decoding="async" alt="Instagram insights: 74,596 views in 30 days, up 239.8 percent"></figure>
+        <figure><img src="/studio/img/proof/08.jpg" width="640" height="865" loading="lazy" decoding="async" alt="TikTok analytics: 21.2K views, 1,672 likes, 454 saves"></figure>
+        <figure><img src="/studio/img/proof/09.jpg" width="640" height="566" loading="lazy" decoding="async" alt="TikTok analytics: 16.7K views, 40.85 percent watched the full video"></figure>
+        <figure><img src="/studio/img/proof/12.jpg" width="640" height="854" loading="lazy" decoding="async" alt="TikTok analytics: 5.2K views, 622 likes, 122 new followers"></figure>
+      </div>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -352,23 +387,6 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <p class="kicker">Real results</p>
-      <h2>Over 1.5M views from my AI framework.</h2>
-      <div class="wall">
-        <figure><img src="/studio/img/proof/01.jpg" width="640" height="675" loading="lazy" decoding="async" alt="TikTok analytics: 591.3K views, 69K likes, 10K comments, 30K shares"></figure>
-        <figure><img src="/studio/img/proof/02.jpg" width="640" height="524" loading="lazy" decoding="async" alt="TikTok analytics: 318.1K views, 50K likes, 13K shares"></figure>
-        <figure><img src="/studio/img/proof/03.jpg" width="640" height="910" loading="lazy" decoding="async" alt="Instagram reel insights: 216,751 views and 169,797 accounts reached"></figure>
-        <figure><img src="/studio/img/proof/04.jpg" width="640" height="556" loading="lazy" decoding="async" alt="TikTok analytics: 205.6K views, 32K likes, 5,004 shares"></figure>
-        <figure><img src="/studio/img/proof/05.jpg" width="640" height="549" loading="lazy" decoding="async" alt="TikTok analytics: 135.3K views, 17K likes, 3,576 shares"></figure>
-        <figure><img src="/studio/img/proof/06.jpg" width="640" height="244" loading="lazy" decoding="async" alt="Instagram insights: 74,596 views in 30 days, up 239.8 percent"></figure>
-        <figure><img src="/studio/img/proof/08.jpg" width="640" height="865" loading="lazy" decoding="async" alt="TikTok analytics: 21.2K views, 1,672 likes, 454 saves"></figure>
-        <figure><img src="/studio/img/proof/09.jpg" width="640" height="566" loading="lazy" decoding="async" alt="TikTok analytics: 16.7K views, 40.85 percent watched the full video"></figure>
-        <figure><img src="/studio/img/proof/12.jpg" width="640" height="854" loading="lazy" decoding="async" alt="TikTok analytics: 5.2K views, 622 likes, 122 new followers"></figure>
-      </div>
-    </div>
-  </section>
 
   <section>
     <div class="wrap narrow">
