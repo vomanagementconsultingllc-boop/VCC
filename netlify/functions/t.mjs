@@ -29,6 +29,8 @@ const etDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_Y
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response('POST only', { status: 405 });
+  // Only the live site counts: preview links (deploy-preview-…netlify.app) share this store.
+  if (!/(^|\.)vocreativeco\.com$/.test(new URL(req.url).hostname)) return new Response(null, { status: 204 });
   if (BOTS.test(req.headers.get('user-agent') || '')) return new Response(null, { status: 204 });
 
   let d;
