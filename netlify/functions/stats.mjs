@@ -19,7 +19,7 @@ const pct = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '–');
 const secs = (n) => (n == null ? '–' : n < 60 ? `${Math.round(n)}s` : `${Math.floor(n / 60)}m ${String(Math.round(n % 60)).padStart(2, '0')}s`);
 const SOURCE_NAMES = { ig: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn', google: 'Google', discord: 'Discord', direct: 'Direct / typed in', site: 'Your own site', email: 'Email', 'free-video': 'Free video page' };
 const sourceName = (s) => SOURCE_NAMES[s] || s;
-const BUY_NAMES = { editor: 'AI Video Editor', outreach: 'AI Outreach System', researcher: 'Viral Video Researcher', social: 'Social Media Manager' };
+const BUY_NAMES = { how: '"See how I did it" (to page 2)', editor: 'AI Video Editor', outreach: 'AI Outreach System', researcher: 'Viral Video Researcher', social: 'Social Media Manager' };
 
 function parse(key) {
   const [day, e, p, s, v, x, last] = key.split('/');
@@ -36,7 +36,7 @@ function summarize(events) {
   const t = [...times.values()].sort((a, b) => a - b);
   const play = events.filter((r) => r.e === 'play' && r.p === 'ai');
   const buy = events.filter((r) => r.e === 'buy');
-  const checkout = events.filter((r) => r.e === 'view' && r.p === 'checkout');
+  const checkout = events.filter((r) => r.e === 'view' && (r.p === 'how' || r.p === 'checkout')); // page 2 (or the old checkout page)
   const pay = events.filter((r) => r.e === 'pay');
   return {
     visitors: uniq(views),
@@ -55,6 +55,7 @@ function summarize(events) {
     payClicks: pay.length,
     payVisitors: uniq(pay),
     payGbn: pay.filter((r) => r.x === 'gbn-179').length,
+    payGbn97: pay.filter((r) => r.x === 'gbn-97').length,
     payBy: pay.reduce((m, r) => ((m[r.x] = (m[r.x] || 0) + 1), m), {}),
   };
 }
@@ -112,14 +113,15 @@ export default async (req) => {
     ${row('Stayed 30 seconds or more', (s) => `${s.stayed30} (${pct(s.stayed30, s.timed)})`)}
     ${row('Tapped "sound" on a video', (s) => `${s.soundTaps} (${people(s.soundVisitors)})`)}
     ${row('Tapped the video arrows', (s) => s.arrowTaps)}
-    ${row('Clicked a buy button', (s) => `${s.buyClicks} (${people(s.buyVisitors)})`)}
-    ${row('Opened checkout', (s) => s.checkoutVisitors)}
+    ${row('Clicked the main button', (s) => `${s.buyClicks} (${people(s.buyVisitors)})`)}
+    ${row('Opened page 2 (or checkout)', (s) => s.checkoutVisitors)}
     ${row('Clicked through to Stripe', (s) => `${s.payClicks} (${people(s.payVisitors)})`)}
+    ${row('&nbsp;&nbsp;of those, $97 for everything', (s) => s.payGbn97)}
     ${row('&nbsp;&nbsp;of those, GBN AI ($179)', (s) => s.payGbn)}
   </table></div>`;
 
   // Funnel, last 7 days (people)
-  const steps = [['Visited /ai', sWeek.visitors], ['Clicked buy', sWeek.buyVisitors], ['Opened checkout', sWeek.checkoutVisitors], ['Clicked through to Stripe', sWeek.payVisitors]];
+  const steps = [['Visited /ai', sWeek.visitors], ['Clicked the main button', sWeek.buyVisitors], ['Opened page 2', sWeek.checkoutVisitors], ['Clicked through to Stripe', sWeek.payVisitors]];
   const top = Math.max(1, steps[0][1]);
   const funnel = `<div class="funnel">${steps.map(([l, n]) => `<div><i style="width:${Math.max(1, (n / top) * 60)}%"></i><span><b>${n}</b> ${l}${l === 'Visited /ai' ? '' : ` (${pct(n, steps[0][1])})`}</span></div>`).join('')}</div>`;
 
@@ -135,7 +137,7 @@ export default async (req) => {
   const buyRows = Object.entries(sMonth.buyBy).sort((a, b) => b[1] - a[1]).map(([x, n]) => `<tr><td>${esc(BUY_NAMES[x] || x)}</td><td>${n}</td></tr>`).join('');
   const payRows = Object.entries(sMonth.payBy).sort((a, b) => b[1] - a[1]).map(([x, n]) => {
     const [kind, amt] = x.split('-');
-    return `<tr><td>${kind === 'gbn' ? 'GBN AI, $179' : `Order of $${esc(amt)}`}</td><td>${n}</td></tr>`;
+    return `<tr><td>${kind === 'gbn' ? (amt === '97' ? 'Everything, $97' : 'GBN AI, $179') : `Order of $${esc(amt)}`}</td><td>${n}</td></tr>`;
   }).join('');
 
   // Daily, last 14 days
