@@ -41,15 +41,18 @@
   .slide-cap { margin: 12px 0 0; font-size: 15px; font-weight: 700; }
   .slide-cap .count { margin-left: 6px; color: var(--muted); font-weight: 400; }
   .buybox .clock { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: var(--red); }
-  @media (min-width: 900px) {
-    .hero { display: grid; grid-template-columns: 1fr 320px; grid-template-areas: "copy slider" "buy slider"; column-gap: 48px; align-items: start; text-align: left; }
-    .hero-copy { grid-area: copy; align-self: end; }
-    .hero-buy { grid-area: buy; }
-    .slider { grid-area: slider; margin: 0 auto; }
-    .hero h1, .hero .lead { margin-left: 0; }
-    .hero .hero-buy .stats, .hero .hero-buy .buybox { margin-left: 0; margin-right: 0; }
-    .hero-copy .lead { margin-bottom: 24px; }
-  }
+  /* Preview layout (Dec 12): huge title and two buttons on top; videos further down; the $97 box last. */
+  .hero { padding-top: 56px; padding-bottom: 56px; }
+  .hero h1 { max-width: 13ch; font-size: clamp(52px, 12vw, 128px); line-height: .95; }
+  .hero .lead { font-size: clamp(18px, 2.4vw, 24px); }
+  .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+  .hero-actions .btn { flex: 1 1 0; max-width: 260px; padding: 0 14px; }
+  .results-stats { grid-template-columns: 1fr 1fr; max-width: 520px; margin: 18px 0 0; }
+  .watch { text-align: center; }
+  .watch .slider { margin: 26px auto 22px; }
+  .buy-end { text-align: center; }
+  .buy-end h2 { max-width: 16ch; margin-left: auto; margin-right: auto; }
+  .buy-end .near-proof { max-width: 520px; margin: 22px auto 16px; text-align: left; }
   /* Landing video. Plays muted on load (browsers only allow muted autoplay), with a tap-for-sound button. */
   .vid { position: relative; width: 100%; max-width: 720px; margin: 24px auto 18px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #000; box-shadow: 0 18px 40px rgba(0,0,0,.16); }
   .vid .sound { position: absolute; left: 50%; bottom: 60px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: inherit; font-size: 15px; font-weight: 800; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
@@ -163,58 +166,9 @@
       <h1>Get the formats behind my 1.5M views.</h1>
       <p class="lead">Send a raw video. Get it back cut in the same viral formats, without opening an editing app.</p>
     </div>
-    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Videos my AI editor cut">
-      <div class="slides">
-        <figure class="slide is-on" data-title="I think I just ruined my life">
-          <video src="hero/ruined-my-life.mp4" poster="hero/ruined-my-life.jpg" muted loop playsinline preload="metadata" aria-label="Voice-over video my AI editor cut: I think I just ruined my life"></video>
-          <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
-        </figure>
-        <figure class="slide" data-title="I built a marketing team on Claude">
-          <video src="hero/marketing-team.mp4" poster="hero/marketing-team.jpg" muted loop playsinline preload="none" aria-label="Video my AI editor cut: I built a marketing team on Claude"></video>
-          <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
-        </figure>
-        <figure class="slide" data-title="My editor is cooking">
-          <video src="hero/editor-cooking.mp4" poster="hero/editor-cooking.jpg" muted loop playsinline preload="none" aria-label="Video my AI editor cut: My editor is cooking"></video>
-          <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
-        </figure>
-      </div>
-      <button class="arrow prev" type="button" aria-label="Previous video">&#8249;</button>
-      <button class="arrow next" type="button" aria-label="Next video">&#8250;</button>
-      <p class="slide-cap"><span id="slide-title">I think I just ruined my life</span> <span class="count" id="slide-count">1 / 3</span></p>
-    </div>
-    <div class="hero-buy">
-      <div class="stats">
-        <div><b>1.5M+</b><span>views from my AI framework</span></div>
-        <div><b>91,034</b><span>views on a reel made in about 2 minutes</span></div>
-      </div>
-      <!-- Landing video. Set data-youtube to the YouTube video id (unlisted is fine).
-           With no id the box is left out on the live site, so the page never shows an empty player. -->
-      <div class="vid" id="vid" data-youtube="7pjbRWy2W0s" hidden></div>
-      <!-- Proof next to the buy button: screenshots from Nathan's own analytics. -->
-      <div class="near-proof">
-        <div class="near-grid">
-          <figure><img src="/studio/img/proof/01.jpg" width="640" height="675" decoding="async" alt="TikTok analytics: 591.3K video views"><figcaption><b>591.3K</b> views, TikTok</figcaption></figure>
-          <figure><img src="/studio/img/proof/02.jpg" width="640" height="524" decoding="async" alt="TikTok analytics: 318.1K video views"><figcaption><b>318.1K</b> views, TikTok</figcaption></figure>
-          <figure><img src="/studio/img/proof/03.jpg" width="640" height="910" decoding="async" alt="Instagram insights: 216,751 views"><figcaption><b>216,751</b> views, Instagram</figcaption></figure>
-          <figure><img src="/studio/img/proof/04.jpg" width="640" height="556" decoding="async" alt="TikTok analytics: 205.6K video views"><figcaption><b>205.6K</b> views, TikTok</figcaption></figure>
-        </div>
-        <p class="near-cap">Screenshots from my own TikTok and Instagram analytics.</p>
-      </div>
-      <div class="buybox">
-        <div class="line"><span class="big">$97</span><span class="after" id="after">until Dec 30. Then $194.</span></div>
-        <p class="clock" id="clock" hidden></p>
-        <a class="btn btn-red" href="checkout/">Get the AI Video Editor</a>
-        <!-- Start with another system for $97 (its carts are in ai/checkout/ LINKS). -->
-        <div id="picks-wrap">
-          <p class="other">Want to start with a different one? Same $97:</p>
-          <div class="picks">
-            <a href="checkout/?pick=outreach">AI Outreach System</a>
-            <a href="checkout/?pick=researcher">Viral Video Researcher</a>
-            <a href="checkout/?pick=social">Social Media Manager</a>
-          </div>
-        </div>
-        <p class="micro">One-time payment. Needs your own paid Claude plan.</p>
-      </div>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="checkout/">Get it for $97</a>
+      <a class="btn btn-light" href="#watch">Watch it work</a>
     </div>
   </div>
 
@@ -222,6 +176,10 @@
     <div class="wrap">
       <p class="kicker">Real results</p>
       <h2>Over 1.5M views from my AI framework.</h2>
+      <div class="stats results-stats">
+        <div><b>1.5M+</b><span>views from my AI framework</span></div>
+        <div><b>91,034</b><span>views on a reel made in about 2 minutes</span></div>
+      </div>
       <div class="wall">
         <figure><img src="/studio/img/proof/01.jpg" width="640" height="675" loading="lazy" decoding="async" alt="TikTok analytics: 591.3K views, 69K likes, 10K comments, 30K shares"></figure>
         <figure><img src="/studio/img/proof/02.jpg" width="640" height="524" loading="lazy" decoding="async" alt="TikTok analytics: 318.1K views, 50K likes, 13K shares"></figure>
@@ -233,6 +191,35 @@
         <figure><img src="/studio/img/proof/09.jpg" width="640" height="566" loading="lazy" decoding="async" alt="TikTok analytics: 16.7K views, 40.85 percent watched the full video"></figure>
         <figure><img src="/studio/img/proof/12.jpg" width="640" height="854" loading="lazy" decoding="async" alt="TikTok analytics: 5.2K views, 622 likes, 122 new followers"></figure>
       </div>
+    </div>
+  </section>
+
+  <section id="watch">
+    <div class="wrap watch">
+      <p class="kicker">Watch it work</p>
+      <h2>Videos the editor cut.</h2>
+      <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Videos my AI editor cut">
+        <div class="slides">
+          <figure class="slide is-on" data-title="I think I just ruined my life">
+            <video src="hero/ruined-my-life.mp4" poster="hero/ruined-my-life.jpg" muted loop playsinline preload="metadata" aria-label="Voice-over video my AI editor cut: I think I just ruined my life"></video>
+            <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
+          </figure>
+          <figure class="slide" data-title="I built a marketing team on Claude">
+            <video src="hero/marketing-team.mp4" poster="hero/marketing-team.jpg" muted loop playsinline preload="none" aria-label="Video my AI editor cut: I built a marketing team on Claude"></video>
+            <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
+          </figure>
+          <figure class="slide" data-title="My editor is cooking">
+            <video src="hero/editor-cooking.mp4" poster="hero/editor-cooking.jpg" muted loop playsinline preload="none" aria-label="Video my AI editor cut: My editor is cooking"></video>
+            <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
+          </figure>
+        </div>
+        <button class="arrow prev" type="button" aria-label="Previous video">&#8249;</button>
+        <button class="arrow next" type="button" aria-label="Next video">&#8250;</button>
+        <p class="slide-cap"><span id="slide-title">I think I just ruined my life</span> <span class="count" id="slide-count">1 / 3</span></p>
+      </div>
+      <!-- Landing video. Set data-youtube to the YouTube video id (unlisted is fine).
+           With no id the box is left out on the live site, so the page never shows an empty player. -->
+      <div class="vid" id="vid" data-youtube="7pjbRWy2W0s" hidden></div>
     </div>
   </section>
 
@@ -415,12 +402,33 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap narrow">
-      <div class="cta-box">
-        <h2>Stop editing. Start approving.</h2>
-        <p id="after2">$97 launch price until Dec 30. Then it doubles to $194.</p>
+  <section id="buy">
+    <div class="wrap buy-end">
+      <h2>Get the formats behind my 1.5M views.</h2>
+      <!-- Proof next to the buy button: screenshots from Nathan's own analytics. -->
+      <div class="near-proof">
+        <div class="near-grid">
+          <figure><img src="/studio/img/proof/01.jpg" width="640" height="675" decoding="async" alt="TikTok analytics: 591.3K video views"><figcaption><b>591.3K</b> views, TikTok</figcaption></figure>
+          <figure><img src="/studio/img/proof/02.jpg" width="640" height="524" decoding="async" alt="TikTok analytics: 318.1K video views"><figcaption><b>318.1K</b> views, TikTok</figcaption></figure>
+          <figure><img src="/studio/img/proof/03.jpg" width="640" height="910" decoding="async" alt="Instagram insights: 216,751 views"><figcaption><b>216,751</b> views, Instagram</figcaption></figure>
+          <figure><img src="/studio/img/proof/04.jpg" width="640" height="556" decoding="async" alt="TikTok analytics: 205.6K video views"><figcaption><b>205.6K</b> views, TikTok</figcaption></figure>
+        </div>
+        <p class="near-cap">Screenshots from my own TikTok and Instagram analytics.</p>
+      </div>
+      <div class="buybox">
+        <div class="line"><span class="big">$97</span><span class="after" id="after">until Dec 30. Then $194.</span></div>
+        <p class="clock" id="clock" hidden></p>
         <a class="btn btn-red" href="checkout/">Get the AI Video Editor</a>
+        <!-- Start with another system for $97 (its carts are in ai/checkout/ LINKS). -->
+        <div id="picks-wrap">
+          <p class="other">Want to start with a different one? Same $97:</p>
+          <div class="picks">
+            <a href="checkout/?pick=outreach">AI Outreach System</a>
+            <a href="checkout/?pick=researcher">Viral Video Researcher</a>
+            <a href="checkout/?pick=social">Social Media Manager</a>
+          </div>
+        </div>
+        <p class="micro">One-time payment. Needs your own paid Claude plan.</p>
       </div>
     </div>
   </section>
