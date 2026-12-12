@@ -8,6 +8,7 @@
   var ENDPOINT = '/api/t';
   var page = /^\/ai\/checkout/.test(location.pathname) ? 'checkout' : 'ai';
   var GBN_LINKS = ['6oU3cxgAV2Ry2Dbg2Y9fW0Q', 'fZucN73O91Nu1z75ok9fW0I']; // the $179 GBN AI links
+  var GBN_97 = '14A5kF1G1eAggu1dUQ9fW1p'; // the $97 everything link (Dec 12)
 
   var rand = function () { return Math.random().toString(36).slice(2, 12); };
   var get = function (store, k) { try { return window[store].getItem(k); } catch (e) { return null; } };
@@ -95,7 +96,7 @@
       var isGbn = GBN_LINKS.some(function (id) { return href.indexOf(id) >= 0; });
       var m = (a.textContent || '').replace(/,/g, '').match(/\$(\d+)/);
       flushTime();
-      return send('pay', { x: isGbn ? 'gbn-179' : 'cart-' + (m ? m[1] : '0') });
+      return send('pay', { x: href.indexOf(GBN_97) >= 0 ? 'gbn-97' : isGbn ? 'gbn-179' : 'cart-' + (m ? m[1] : '0') });
     }
   });
 })();

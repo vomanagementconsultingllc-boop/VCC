@@ -433,9 +433,9 @@
   src = src.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
   if (src) document.querySelectorAll('a[href^="checkout/"]').forEach(function (a) { a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'src=' + src; });
   // One offer: everything for $97, straight to Stripe's own payment page (Link, Apple Pay
-  // and Google Pay show there). Set once the $97 "everything" price exists in Stripe
-  // (scripts/gbn-stripe-setup.js, cart "full@97"); until then the buttons jump to the $97 box.
-  var CHECKOUT = '';
+  // and Google Pay show there). Cart "full@97" from scripts/gbn-stripe-setup.js (Dec 12).
+  // Without this script the buttons still jump to the $97 box.
+  var CHECKOUT = 'https://buy.stripe.com/14A5kF1G1eAggu1dUQ9fW1p';
   if (CHECKOUT) document.querySelectorAll('a[data-buy]').forEach(function (a) {
     a.href = CHECKOUT + (src ? '?client_reference_id=' + encodeURIComponent(src) : '');
   });
