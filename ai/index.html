@@ -42,11 +42,12 @@
   .slide-cap .count { margin-left: 6px; color: var(--muted); font-weight: 400; }
   .buybox .clock { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: var(--red); }
   /* Preview layout (Dec 12): huge title and two buttons on top; videos further down; the $97 box last. */
-  .hero { padding-top: 56px; padding-bottom: 56px; }
+  /* The top section is the whole first screen: nothing from the next section shows until they scroll. */
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; padding-bottom: 32px; }
   .hero h1 { max-width: 13ch; font-size: clamp(52px, 12vw, 128px); line-height: .95; }
   .hero .lead { font-size: clamp(18px, 2.4vw, 24px); }
   .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
-  .hero-actions .btn { flex: 1 1 0; max-width: 260px; padding: 0 14px; }
+  .hero-actions .btn { flex: 1 1 auto; max-width: 340px; padding: 0 24px; font-size: 18px; }
   .results-stats { grid-template-columns: 1fr 1fr; max-width: 520px; margin: 18px 0 0; }
   .watch { text-align: center; }
   .watch .slider { margin: 26px auto 22px; }
@@ -168,7 +169,6 @@
     </div>
     <div class="hero-actions">
       <a class="btn btn-red" href="checkout/">Get it for $97</a>
-      <a class="btn btn-light" href="#watch">Watch it work</a>
     </div>
   </div>
 
@@ -242,21 +242,6 @@
           <figure><video src="reels/edit-9.mp4" poster="reels/edit-9.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: Claude does my internship apps"></video><figcaption>Claude does my internship apps</figcaption></figure>
           <figure><video src="reels/edit-10.mp4" poster="reels/edit-10.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: 7 new meetings in a week"></video><figcaption>7 new meetings in a week</figcaption></figure>
           <figure><video src="reels/edit-11.mp4" poster="reels/edit-11.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: GTA 6, viral format"></video><figcaption>GTA 6, viral format</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div>
-        <p class="kicker">How it works</p>
-        <h2>One prompt. I approve. Done.</h2>
-        <ol class="steps">
-          <li><b>Send it your raw video.</b>One take of you talking to the camera.</li>
-          <li><b>It does the editor’s job.</b>It cuts it, transcribes it, follows your rule sheet, and pulls real screenshots and graphics.</li>
-          <li><b>It writes 3 hooks.</b>Three openings to test as trial reels.</li>
-          <li><b>You approve the storyboard.</b>Nothing is final until you say so. Then the video is done.</li>
-        </ol>
       </div>
     </div>
   </section>
