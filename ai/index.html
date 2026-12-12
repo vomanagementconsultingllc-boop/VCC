@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GBN AI Video Editor | Growth By Nathan</title>
-<meta name="description" content="Never edit a video again. Drag in a raw video and get back a finished video, cut only in viral formats. $97 until Dec 30.">
-<meta name="theme-color" content="#FFFFFF">
+<title>GBN AI: the AI behind my 1.5M views | Growth By Nathan</title>
+<meta name="description" content="My whole Claude team: the video editor, viral video researcher, social media manager and outreach system. Everything for $97 until Dec 30.">
+<meta name="theme-color" content="#E6F2FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Growth By Nathan">
-<meta property="og:title" content="GBN AI Video Editor">
-<meta property="og:description" content="Never edit a video again. Drag in a raw video and get back a finished video, cut only in viral formats. $97 until Dec 30.">
+<meta property="og:title" content="GBN AI: the AI behind my 1.5M views">
+<meta property="og:description" content="My whole Claude team, everything for $97 until Dec 30.">
 <meta property="og:image" content="https://vocreativeco.com/free/img/edit-room.jpg">
 <meta property="og:url" content="https://vocreativeco.com/ai/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,248 +18,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="gbn.css">
-<style>
-  .hero { padding-top: 36px; padding-bottom: 44px; text-align: center; }
-  .hero .pill { color: var(--red); }
-  .hero h1 { max-width: 12ch; margin: 0 auto; }
-  .hero .lead { max-width: 36ch; margin-left: auto; margin-right: auto; }
-  .hero .stats { grid-template-columns: 1fr 1fr; max-width: 520px; margin: 0 auto 18px; }
-  .slider { position: relative; width: min(300px, 78vw); margin: 26px auto 22px; }
-  .slides { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #111; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
-  .slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .25s; }
-  .slide.is-on { opacity: 1; visibility: visible; }
-  .slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .slide .ph { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 24px; background: repeating-linear-gradient(135deg, #1b1b1b 0 14px, #222 14px 28px); color: #fff; }
-  .slide .ph span { padding: 6px 12px; border-radius: 999px; background: #fff; color: #444; font-size: 13px; font-weight: 700; }
-  .slide .ph b { font-size: 20px; line-height: 1.25; }
-  .sound { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .sound[hidden] { display: none; }
-  .arrow { position: absolute; top: calc(50% - 40px); width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font-size: 30px; line-height: 36px; cursor: pointer; }
-  .arrow.prev { left: -22px; }
-  .arrow.next { right: -22px; }
-  .slide-cap { margin: 12px 0 0; font-size: 15px; font-weight: 700; }
-  .slide-cap .count { margin-left: 6px; color: var(--muted); font-weight: 400; }
-  .buybox .clock { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: var(--red); }
-  @media (min-width: 900px) {
-    .hero { display: grid; grid-template-columns: 1fr 320px; grid-template-areas: "copy slider" "buy slider"; column-gap: 48px; align-items: start; text-align: left; }
-    .hero-copy { grid-area: copy; align-self: end; }
-    .hero-buy { grid-area: buy; }
-    .slider { grid-area: slider; margin: 0 auto; }
-    .hero h1, .hero .lead { margin-left: 0; }
-    .hero .hero-buy .stats, .hero .hero-buy .buybox { margin-left: 0; margin-right: 0; }
-    .hero-copy .lead { margin-bottom: 24px; }
-  }
-  /* Landing video. Plays muted on load (browsers only allow muted autoplay), with a tap-for-sound button. */
-  .vid { position: relative; width: 100%; max-width: 720px; margin: 24px auto 18px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #000; box-shadow: 0 18px 40px rgba(0,0,0,.16); }
-  .vid .sound { position: absolute; left: 50%; bottom: 60px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: inherit; font-size: 15px; font-weight: 800; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
-  .vid .sound svg { width: 18px; height: 18px; }
-  .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .vid.soon { display: grid; place-items: center; padding: 20px; background: repeating-linear-gradient(135deg, #1b1b1b 0 14px, #222 14px 28px); color: #fff; font-weight: 700; text-align: center; }
-  .buybox { max-width: 520px; margin: 0 auto; padding: 22px; border: 2px solid var(--ink); border-radius: 20px; text-align: left; }
-  .buybox .line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .buybox .big { font-size: 46px; font-weight: 800; letter-spacing: -.03em; }
-  .buybox .after { font-size: 15px; color: var(--muted); }
-  .buybox .btn { width: 100%; margin-top: 14px; }
-  .buybox .micro { text-align: center; }
-  .buybox .other { margin: 16px 0 8px; font-size: 15px; font-weight: 700; text-align: center; }
-  .buybox .picks { display: grid; gap: 8px; }
-  .buybox .picks a { display: block; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; }
-  @media (hover: hover) { .buybox .picks a:hover { border-color: var(--ink); } }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
-  .styles { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .styles li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; font-size: 16px; line-height: 1.4; }
-  .styles b { display: block; font-size: 17px; }
-  .vs { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 17px; }
-  .vs td { padding: 16px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .vs td.n { text-align: right; font-weight: 800; white-space: nowrap; }
-  .vs tr.you td { background: #FFF3F2; }
-  .vs tr.you td:first-child { box-shadow: inset 4px 0 0 var(--red); }
-  .vs small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 400; }
-  /* Scrolling strip of real edits */
-  .reels { position: relative; overflow: hidden; margin-top: 22px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-  .reels .track { display: flex; gap: 14px; width: max-content; animation: reels 46s linear infinite; }
-  .reels:hover .track, .reels:focus-within .track { animation-play-state: paused; }
-  .reels figure { margin: 0; flex: 0 0 auto; }
-  .reels video { display: block; width: 180px; height: 320px; object-fit: cover; border-radius: 16px; background: #111; }
-  .reels figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
-  .dms { position: relative; overflow: hidden; margin-top: 22px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-  .dms .track, .dms .dup { display: flex; gap: 14px; width: max-content; align-items: center; }
-  .dms .track { animation: reels 70s linear infinite; }
-  .dms:hover .track, .dms:focus-within .track { animation-play-state: paused; }
-  .dms figure { margin: 0; flex: 0 0 auto; }
-  .dms img { display: block; width: calc(var(--w) * .4px); height: auto; border-radius: 18px; border: 1px solid rgba(0,0,0,.1); }
-  @media (max-width: 720px) { .dms img { width: calc(var(--w) * .31px); } }
-  @media (prefers-reduced-motion: reduce) { .dms { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .dms .track { animation: none; } .dms .dup { display: none; } }
-  @keyframes reels { to { transform: translateX(calc(-50% - 7px)); } }
-  @media (prefers-reduced-motion: reduce) { .reels { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .reels .track { animation: none; } }
-  /* AI slop vs my editor */
-  .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
-  .side { border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
-  .side h3 { margin: 14px 0 6px; font-size: 22px; }
-  .side ul { margin: 0; padding: 0; list-style: none; }
-  .side li { padding: 11px 0 11px 30px; border-top: 1px solid var(--line); position: relative; font-size: 16px; line-height: 1.4; }
-  .side li::before { position: absolute; left: 0; top: 10px; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center; }
-  .side.slop { background: var(--soft); color: var(--muted); }
-  .side.slop h3 { color: var(--muted); }
-  .side.slop li::before { content: "\2715"; background: #DCDCDC; color: #7A7A7A; }
-  .side.mine { border: 2px solid var(--red); }
-  .side.mine li::before { content: "\2713"; background: var(--red); color: #fff; }
-  .side .media { width: 200px; max-width: 100%; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 16px; overflow: hidden; }
-  .side .media video { display: block; width: 100%; height: 100%; object-fit: cover; background: #111; }
-  .side .media { position: relative; }
-  .side.slop .media video { filter: saturate(.85); }
-  .side .media .made { position: absolute; left: 8px; top: 8px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.92); color: #444; font-size: 11px; font-weight: 800; letter-spacing: .02em; }
-  /* Results */
-  .feature { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; margin-top: 24px; }
-  .feature img { display: block; width: 100%; max-width: 380px; margin: 0 auto; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(0,0,0,.07); }
-  .feature .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-  .feature .nums div { padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
-  .feature .nums b { display: block; font-size: 28px; letter-spacing: -.02em; }
-  .feature .nums span { font-size: 14px; color: var(--muted); }
-  .wall { columns: 3 220px; column-gap: 14px; margin-top: 28px; }
-  .wall figure { break-inside: avoid; margin: 0 0 14px; }
-  .wall img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 26px rgba(0,0,0,.07); }
-  /* Testimonials */
-  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-  .quote { margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 18px; }
-  .quote p { margin: 0 0 14px; font-size: 17px; line-height: 1.45; }
-  .quote cite { font-style: normal; font-size: 14px; color: var(--muted); }
-  .quote[data-placeholder] { border: 2px dashed #C9C9C9; background: var(--soft); }
-  .quote[data-placeholder] p, .quote[data-placeholder] cite { color: #8A8A8A; }
-  .quote .tag { display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 999px; background: #FFE9A8; color: #5A4500; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-  .formats { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin-top: 22px; }
-  .formats figure { margin: 0; }
-  .formats video, .formats .ph, .formats .still { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; background: #111; }
-  .formats .ph { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; background: repeating-linear-gradient(135deg, #E9E9E9 0 14px, #E2E2E2 14px 28px); font-weight: 700; color: #8A8A8A; }
-  .formats .ph span { padding: 6px 12px; border-radius: 999px; background: #fff; font-size: 13px; }
-  .formats figcaption { margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--muted); }
-  .formats figcaption b { display: block; font-size: 16px; color: var(--ink, #111); }
-  .formats figcaption small { display: block; margin-top: 4px; font-size: 12px; }
-  .refs { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-  .refs li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; font-size: 14px; color: var(--muted); }
-  .refs b { display: block; font-size: 17px; color: var(--ink, #111); }
-  .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
-  @media (max-width: 720px) { .split, .versus, .feature, .quotes { grid-template-columns: 1fr; } .reels video { width: 150px; height: 267px; } .wall { columns: 2; column-gap: 10px; } .formats { grid-template-columns: 1fr 1fr; gap: 12px; } }
-  .value { margin-top: 22px; grid-template-columns: repeat(4, 1fr); }
-  .rules { margin: 22px 0 0; padding-left: 20px; line-height: 1.6; }
-  .rules li { margin: 4px 0; }
-  @media (max-width: 720px) { .value { grid-template-columns: 1fr 1fr; } }
-</style>
+<link rel="stylesheet" href="/ai/gbn.css">
+<link rel="stylesheet" href="/ai/ai.css">
 </head>
 <body>
 
 <main>
+  <div class="hero-bg">
   <div class="wrap hero">
     <div class="hero-copy">
-      <p class="pill">Most AI editors make slop.</p>
-      <h1>Never edit a video again.</h1>
-      <p class="lead">Drag in a raw video. Get back a finished video, cut only in the viral formats behind my 1.5M views.</p>
+      <p class="pill">📈 Real results from my own analytics</p>
+      <h1>Get the AI behind my <span class="hl">1.5M views.</span></h1>
+      <p class="lead">My whole Claude team, for one price: the AI video editor, the viral video researcher, the social media manager and the outreach system.</p>
     </div>
-    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Videos my AI editor cut">
-      <div class="slides">
-        <figure class="slide is-on" data-title="I think I just ruined my life">
-          <video src="hero/ruined-my-life.mp4" poster="hero/ruined-my-life.jpg" muted loop playsinline preload="metadata" aria-label="Voice-over video my AI editor cut: I think I just ruined my life"></video>
-          <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
-        </figure>
-        <figure class="slide" data-title="I built a marketing team on Claude">
-          <video src="hero/marketing-team.mp4" poster="hero/marketing-team.jpg" muted loop playsinline preload="none" aria-label="Video my AI editor cut: I built a marketing team on Claude"></video>
-          <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
-        </figure>
-        <figure class="slide" data-title="My editor is cooking">
-          <video src="hero/editor-cooking.mp4" poster="hero/editor-cooking.jpg" muted loop playsinline preload="none" aria-label="Video my AI editor cut: My editor is cooking"></video>
-          <button class="sound" type="button" aria-label="Turn sound on">Tap for sound</button>
-        </figure>
-      </div>
-      <button class="arrow prev" type="button" aria-label="Previous video">&#8249;</button>
-      <button class="arrow next" type="button" aria-label="Next video">&#8250;</button>
-      <p class="slide-cap"><span id="slide-title">I think I just ruined my life</span> <span class="count" id="slide-count">1 / 3</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-red btn-next" data-next href="/ai/how/">See how I did it <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
-    <div class="hero-buy">
-      <div class="stats">
-        <div><b>1.5M+</b><span>views from my AI framework</span></div>
-        <div><b>91,034</b><span>views on a reel made in about 2 minutes</span></div>
-      </div>
-      <!-- Landing video. Set data-youtube to the YouTube video id (unlisted is fine).
-           With no id the box is left out on the live site, so the page never shows an empty player. -->
-      <div class="vid" id="vid" data-youtube="7pjbRWy2W0s" hidden></div>
-      <div class="buybox">
-        <div class="line"><span class="big">$97</span><span class="after" id="after">until Dec 30. Then $194.</span></div>
-        <p class="clock" id="clock" hidden></p>
-        <a class="btn btn-red" href="checkout/">Get the AI Video Editor</a>
-        <!-- Start with another system for $97 (its carts are in ai/checkout/ LINKS). -->
-        <div id="picks-wrap">
-          <p class="other">Want to start with a different one? Same $97:</p>
-          <div class="picks">
-            <a href="checkout/?pick=outreach">AI Outreach System</a>
-            <a href="checkout/?pick=researcher">Viral Video Researcher</a>
-            <a href="checkout/?pick=social">Social Media Manager</a>
-          </div>
-        </div>
-        <p class="micro">One-time payment. Needs your own paid Claude plan.</p>
-      </div>
-    </div>
+  </div>
   </div>
 
   <section>
     <div class="wrap">
-      <p class="kicker">Edited by it</p>
-      <h2>Every video here was cut by the editor.</h2>
-      <p class="lead" style="margin-top:0">No editing app touched these. I sent the raw video, approved a storyboard, and this is what came back.</p>
-    </div>
-    <div class="reels" id="reels">
-      <div class="track">
-          <figure><video src="reels/edit-1.mp4" poster="reels/edit-1.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: 1,000 hours of Claude"></video><figcaption>1,000 hours of Claude</figcaption></figure>
-          <figure><video src="reels/edit-2.mp4" poster="reels/edit-2.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: One Claude prompt"></video><figcaption>One Claude prompt</figcaption></figure>
-          <figure><video src="reels/edit-3.mp4" poster="reels/edit-3.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: In my Edit Room"></video><figcaption>In my Edit Room</figcaption></figure>
-          <figure><video src="reels/edit-4.mp4" poster="reels/edit-4.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: Talking head, fully cut"></video><figcaption>Talking head, fully cut</figcaption></figure>
-          <figure><video src="reels/edit-5.mp4" poster="reels/edit-5.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: 3 storyboards to pick from"></video><figcaption>3 storyboards to pick from</figcaption></figure>
-          <figure><video src="reels/edit-6.mp4" poster="reels/edit-6.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: Captions and punch-ins"></video><figcaption>Captions and punch-ins</figcaption></figure>
-          <figure><video src="reels/edit-7.mp4" poster="reels/edit-7.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: The prompt it runs"></video><figcaption>The prompt it runs</figcaption></figure>
-          <figure><video src="reels/edit-8.mp4" poster="reels/edit-8.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: One prompt, finished video"></video><figcaption>One prompt, finished video</figcaption></figure>
-          <figure><video src="reels/edit-9.mp4" poster="reels/edit-9.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: Claude does my internship apps"></video><figcaption>Claude does my internship apps</figcaption></figure>
-          <figure><video src="reels/edit-10.mp4" poster="reels/edit-10.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: 7 new meetings in a week"></video><figcaption>7 new meetings in a week</figcaption></figure>
-          <figure><video src="reels/edit-11.mp4" poster="reels/edit-11.jpg" width="180" height="320" muted loop playsinline preload="none" aria-label="A video my AI editor cut: GTA 6, viral format"></video><figcaption>GTA 6, viral format</figcaption></figure>
+      <p class="kicker">What it does</p>
+      <h2>What each part of my Claude team does for you.</h2>
+      <div class="does">
+        <div><h3><span class="ico" aria-hidden="true">🎬</span>AI video editor</h3><p>Send it a raw video. It picks the format, shows you a storyboard, and hands back a finished edit.</p></div>
+        <div><h3><span class="ico" aria-hidden="true">🔎</span>Viral video researcher</h3><p>Finds the videos blowing up in your niche, works out why they spread, and turns that into ideas you can film.</p></div>
+        <div><h3><span class="ico" aria-hidden="true">📅</span>Social media manager</h3><p>Keeps your content calendar, writes the captions for each platform, schedules your posts in Metricool and reviews how they did.</p></div>
+        <div><h3><span class="ico" aria-hidden="true">💬</span>AI outreach system</h3><p>Builds your lead lists, writes a personal first message for each lead, and sends them at a safe pace once you approve.</p></div>
+        <div class="all-4"><h3><span class="ico" aria-hidden="true">🧠</span>Studio agent</h3><p>Runs all 4 together: one setup, then your weekly loop of research, filming list, edits, posts and review.</p></div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div>
-        <p class="kicker">How it works</p>
-        <h2>One prompt. I approve. Done.</h2>
-        <ol class="steps">
-          <li><b>Send it your raw video.</b>One take of you talking to the camera.</li>
-          <li><b>It does the editor’s job.</b>It cuts it, transcribes it, follows your rule sheet, and pulls real screenshots and graphics.</li>
-          <li><b>It writes 3 hooks.</b>Three openings to test as trial reels.</li>
-          <li><b>You approve the storyboard.</b>Nothing is final until you say so. Then the video is done.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="kicker">What you get</p>
-      <h2>Everything I learned about editing, written down for Claude.</h2>
-      <p class="lead">Claude follows these on every video you send it.</p>
-      <div class="stats value">
-        <div><b>558</b><span>lines of editing instructions</span></div>
-        <div><b>353</b><span>editing rules</span></div>
-        <div><b>2,443</b><span>lines of editing code in 19 tools</span></div>
-        <div><b>7</b><span>editor skills</span></div>
-      </div>
-      <ul class="rules">
-        <li>Nothing goes 6 seconds without something new on screen.</li>
-        <li>Real screenshots and recordings only. Never a fake image.</li>
-        <li>It reviews its own cut and redoes it until every score is 8 out of 10 or higher.</li>
-      </ul>
-      <p class="micro">Counted from the skill files, with repeated lines counted once.</p>
-    </div>
-  </section>
-
-  <section>
+  <section class="blk-green" data-emoji="🆚">
     <div class="wrap">
       <p class="kicker">The difference</p>
       <h2>AI slop vs. my viral video editor.</h2>
@@ -290,7 +82,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="blk-blue" data-emoji="🎬">
     <div class="wrap">
       <p class="kicker">4 formats</p>
       <h2>The 4 formats I post, cut by the editor.</h2>
@@ -304,7 +96,7 @@
     </div>
   </section>
 
-  <section>
+  <section data-emoji="👀">
     <div class="wrap">
       <p class="kicker">Built from studying the best</p>
       <h2>The creators I studied to build these formats.</h2>
@@ -320,204 +112,37 @@
     </div>
   </section>
 
-  <section>
+  <section class="blk-yellow" data-emoji="📚">
     <div class="wrap">
-      <p class="kicker">In my DMs</p>
-      <h2>People keep asking me for this.</h2>
-      <p class="lead">Real messages from my Instagram. Names and photos are blurred.</p>
-    </div>
-    <div class="dms" tabindex="0" aria-label="Instagram DMs asking for the editor">
-      <div class="track">
-          <figure><img src="dms/dm-1.jpg" width="840" height="238" style="--w:1128" loading="lazy" decoding="async" alt="A DM asking for the editor bots because they would make life so much easier"></figure>
-          <figure><img src="dms/dm-2.jpg" width="840" height="240" style="--w:1140" loading="lazy" decoding="async" alt="A DM from a YouTuber asking how to edit videos with Claude because editing has been hard"></figure>
-          <figure><img src="dms/dm-3.jpg" width="840" height="308" style="--w:1013" loading="lazy" decoding="async" alt="A DM asking how to set up Claude to edit, and asking to be mentored"></figure>
-          <figure><img src="dms/dm-4.jpg" width="840" height="284" style="--w:1122" loading="lazy" decoding="async" alt="A DM from someone new to AI asking for a small guide to the tools"></figure>
-          <figure><img src="dms/dm-5.jpg" width="840" height="248" style="--w:1029" loading="lazy" decoding="async" alt="A DM asking for the editing prompt"></figure>
-          <figure><img src="dms/dm-6.jpg" width="840" height="207" style="--w:990" loading="lazy" decoding="async" alt="A DM asking how the marketing team was built"></figure>
-          <figure><img src="dms/dm-7.jpg" width="840" height="277" style="--w:1044" loading="lazy" decoding="async" alt="A DM saying they are interested in working together"></figure>
-          <figure><img src="dms/dm-8.jpg" width="840" height="207" style="--w:1116" loading="lazy" decoding="async" alt="A DM asking for tips on figuring out Claude"></figure>
-          <figure><img src="dms/dm-9.jpg" width="840" height="174" style="--w:1050" loading="lazy" decoding="async" alt="A DM asking what was used to edit the videos"></figure>
-        <div class="dup" aria-hidden="true">
-          <figure><img src="dms/dm-1.jpg" width="840" height="238" style="--w:1128" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-2.jpg" width="840" height="240" style="--w:1140" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-3.jpg" width="840" height="308" style="--w:1013" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-4.jpg" width="840" height="284" style="--w:1122" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-5.jpg" width="840" height="248" style="--w:1029" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-6.jpg" width="840" height="207" style="--w:990" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-7.jpg" width="840" height="277" style="--w:1044" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-8.jpg" width="840" height="207" style="--w:1116" loading="lazy" decoding="async" alt=""></figure>
-          <figure><img src="dms/dm-9.jpg" width="840" height="174" style="--w:1050" loading="lazy" decoding="async" alt=""></figure>
-        </div>
+      <p class="kicker">What you get</p>
+      <h2>Everything I learned about editing, written down for Claude.</h2>
+      <p class="lead">Claude follows these on every video you send it.</p>
+      <div class="stats value">
+        <div><b>558</b><span>lines of editing instructions</span></div>
+        <div><b>353</b><span>editing rules</span></div>
+        <div><b>2,443</b><span>lines of editing code in 19 tools</span></div>
+        <div><b>7</b><span>editor skills</span></div>
       </div>
+      <ul class="rules">
+        <li>Nothing goes 6 seconds without something new on screen.</li>
+        <li>Real screenshots and recordings only. Never a fake image.</li>
+        <li>It reviews its own cut and redoes it until every score is 8 out of 10 or higher.</li>
+      </ul>
+      <p class="micro">Counted from the skill files, with repeated lines counted once.</p>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <p class="kicker">Real results</p>
-      <h2>Over 1.5M views from my AI framework.</h2>
-      <div class="wall">
-        <figure><img src="/studio/img/proof/01.jpg" width="640" height="675" loading="lazy" decoding="async" alt="TikTok analytics: 591.3K views, 69K likes, 10K comments, 30K shares"></figure>
-        <figure><img src="/studio/img/proof/02.jpg" width="640" height="524" loading="lazy" decoding="async" alt="TikTok analytics: 318.1K views, 50K likes, 13K shares"></figure>
-        <figure><img src="/studio/img/proof/03.jpg" width="640" height="910" loading="lazy" decoding="async" alt="Instagram reel insights: 216,751 views and 169,797 accounts reached"></figure>
-        <figure><img src="/studio/img/proof/04.jpg" width="640" height="556" loading="lazy" decoding="async" alt="TikTok analytics: 205.6K views, 32K likes, 5,004 shares"></figure>
-        <figure><img src="/studio/img/proof/05.jpg" width="640" height="549" loading="lazy" decoding="async" alt="TikTok analytics: 135.3K views, 17K likes, 3,576 shares"></figure>
-        <figure><img src="/studio/img/proof/06.jpg" width="640" height="244" loading="lazy" decoding="async" alt="Instagram insights: 74,596 views in 30 days, up 239.8 percent"></figure>
-        <figure><img src="/studio/img/proof/08.jpg" width="640" height="865" loading="lazy" decoding="async" alt="TikTok analytics: 21.2K views, 1,672 likes, 454 saves"></figure>
-        <figure><img src="/studio/img/proof/09.jpg" width="640" height="566" loading="lazy" decoding="async" alt="TikTok analytics: 16.7K views, 40.85 percent watched the full video"></figure>
-        <figure><img src="/studio/img/proof/12.jpg" width="640" height="854" loading="lazy" decoding="async" alt="TikTok analytics: 5.2K views, 622 likes, 122 new followers"></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap narrow">
-      <p class="kicker">How much you’re saving on average</p>
-      <h2>You save $1,403 in the first 30 days.</h2>
-      <table class="vs">
-        <tr><td>A quality editor<small>$50 a video, posting every day for 30 days</small></td><td class="n">$1,500<br><small>every 30 days</small></td></tr>
-        <tr class="you"><td><b>You, with the AI Video Editor</b><small>Yours to keep. You’ll need your own paid Claude plan.</small></td><td class="n">$97<br><small>once</small></td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap narrow">
-      <p class="kicker">Questions</p>
-      <h2>Before you buy.</h2>
-      <div class="faq">
-        <details><summary>What do I get?</summary><p>The Claude skill files for the editor and a setup guide. You add them to your Claude, fill in your brand once, and it runs from there.</p></details>
-        <details><summary>What do I need?</summary><p>A paid Claude plan. That’s it for the editor.</p></details>
-        <details><summary>Do I need to know how to code or edit?</summary><p>No. The setup guide walks you through it, and you approve every storyboard before anything is final.</p></details>
-        <details><summary>How do I get it after I pay?</summary><p>It’s emailed to the address you pay with, right after checkout.</p></details>
-        <details><summary>Is there more than the editor?</summary><p>Yes. At checkout you can add my Viral Video Researcher, Social Media Manager and AI Outreach System, or get all of it as GBN AI.</p></details>
-        <details><summary>Can I get a refund?</summary><p>No. Because you get the files right away, all sales are final.</p></details>
-        <details><summary>Still have a question?</summary><p>Ask me in my free Discord, or email <a href="mailto:nathan@vocreativeco.com">nathan@vocreativeco.com</a>.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap narrow">
-      <div class="cta-box">
-        <h2>Stop editing. Start approving.</h2>
-        <p id="after2">$97 launch price until Dec 30. Then it doubles to $194.</p>
-        <a class="btn btn-red" href="checkout/">Get the AI Video Editor</a>
-      </div>
+  <section class="blk-blue" data-emoji="🚀">
+    <div class="wrap end">
+      <h2>Get the AI behind my 1.5M views.</h2>
+      <a class="btn btn-red btn-next" data-next href="/ai/how/">See how I did it <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 </main>
 
 <footer>&copy; <span id="year">2026</span> Vo Creative Co. &middot; <a href="/studio/privacy/">Privacy</a></footer>
 
-<script>
-(function () {
-  'use strict';
-  document.getElementById('year').textContent = String(new Date().getFullYear());
-  // Carry ?src=... to the checkout page, so each sale shows where it came from.
-  var src = new URLSearchParams(location.search).get('src') || new URLSearchParams(location.search).get('utm_source') || '';
-  src = src.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
-  if (src) document.querySelectorAll('a[href^="checkout/"]').forEach(function (a) { a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'src=' + src; });
-
-  // Scrolling strip: copy the clips once so the loop is seamless.
-  var track = document.querySelector('#reels .track');
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (track && !still) {
-    Array.prototype.slice.call(track.children).forEach(function (f) {
-      var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
-    });
-  }
-  // Hero slider: one video at a time, arrows to move, tap for sound.
-  var slider = document.getElementById('slider');
-  if (slider) {
-    var slides = slider.querySelectorAll('.slide');
-    var cur = 0;
-    var title = document.getElementById('slide-title');
-    var count = document.getElementById('slide-count');
-    var show = function (n) {
-      var old = slides[cur].querySelector('video');
-      if (old) { old.pause(); old.muted = true; var b = slides[cur].querySelector('.sound'); if (b) b.hidden = false; }
-      slides[cur].classList.remove('is-on');
-      cur = (n + slides.length) % slides.length;
-      slides[cur].classList.add('is-on');
-      title.textContent = slides[cur].getAttribute('data-title');
-      count.textContent = (cur + 1) + ' / ' + slides.length;
-      var v = slides[cur].querySelector('video');
-      if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    };
-    slider.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });
-    slider.querySelector('.next').addEventListener('click', function () { show(cur + 1); });
-    slider.querySelectorAll('.sound').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.parentNode.querySelector('video');
-        v.muted = false; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {});
-        b.hidden = true;
-      });
-    });
-    var first = slides[0].querySelector('video');
-    if (first) { first.muted = true; var p0 = first.play(); if (p0 && p0.catch) p0.catch(function () {}); }
-  }
-
-  // Live countdown to the end of the launch price (Dec 30, midnight Eastern).
-  var DEADLINE = Date.parse('2026-12-31T05:00:00Z');
-  var clock = document.getElementById('clock');
-  var tick = function () {
-    var ms = DEADLINE - Date.now();
-    if (ms <= 0) { clock.hidden = true; return; }
-    var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-    clock.textContent = 'Price goes up in ' + d + 'd ' + h + 'h ' + m + 'm';
-    clock.hidden = false;
-  };
-  if (clock) { tick(); setInterval(tick, 30000); }
-
-  // Play the clips only while they are on screen.
-  var vids = document.querySelectorAll('video:not(.slide video)');
-  vids.forEach(function (v) { v.muted = true; });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else e.target.pause();
-      });
-    }, { rootMargin: '200px' });
-    vids.forEach(function (v) { io.observe(v); });
-  } else {
-    vids.forEach(function (v) { v.autoplay = true; v.preload = 'auto'; });
-  }
-
-  // Landing video: starts playing muted as soon as the page loads (browsers only
-  // allow muted autoplay) and loops. "Tap for sound" restarts it with sound.
-  var box = document.getElementById('vid');
-  var yt = (box.getAttribute('data-youtube') || '').replace(/[^\w-]/g, '');
-  if (yt) {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&mute=1&loop=1&playlist=' + yt +
-      '&playsinline=1&rel=0&modestbranding=1&controls=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-    f.title = 'The AI Video Editor at work';
-    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
-    f.setAttribute('allowfullscreen', '');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'sound';
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound';
-    var cmd = function (func, args) {
-      try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*'); } catch (e) { /* player not ready */ }
-    };
-    b.addEventListener('click', function () {
-      cmd('unMute'); cmd('setVolume', [100]); cmd('seekTo', [0, true]); cmd('playVideo');
-      b.remove();
-    });
-    box.appendChild(f);
-    box.appendChild(b);
-    box.hidden = false;
-  } else if (location.hostname !== 'vocreativeco.com' && location.hostname !== 'www.vocreativeco.com') {
-    // Previews only: show where the video will sit.
-    box.className += ' soon';
-    box.textContent = 'Landing video goes here';
-    box.hidden = false;
-  }
-})();
-</script>
+<script src="/ai/ai.js" defer></script>
 <script src="/ai/track.js" defer></script>
 </body>
 </html>

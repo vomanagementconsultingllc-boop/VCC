@@ -5,7 +5,7 @@
   --muted: #5E5E5E;
   --line: #E6E6E6;
   --soft: #F4F4F4;
-  --red: #E8352B;
+  --red: #0A0A0A; /* preview: black and white, no accent color */
   --ok: #16A34A;
   --err: #C62828;
   --focus: #FFC800;
@@ -75,7 +75,7 @@ form.get { width: 100%; max-width: 640px; }
 @media (hover: hover) { .row button:hover, .btn:hover { background: #333; border-color: #333; } .btn-light:hover { background: var(--soft); border-color: var(--ink); } }
 .btn-light { background: #fff; color: var(--ink); }
 .btn-red { background: var(--red); border-color: var(--red); }
-@media (hover: hover) { .btn-red:hover { background: #c92a21; border-color: #c92a21; } }
+@media (hover: hover) { .btn-red:hover { background: #333; border-color: #333; } }
 .btn-discord { background: #5865F2; border-color: #5865F2; }
 @media (hover: hover) { .btn-discord:hover { background: #4752c4; border-color: #4752c4; } }
 .btn-discord svg { width: 22px; height: 22px; flex: none; }
@@ -118,7 +118,7 @@ blockquote cite { display: block; margin-top: 8px; font-size: 14px; font-style: 
 .batch th, .batch td { padding: 14px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .batch th { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .batch td.n { text-align: right; font-weight: 800; white-space: nowrap; }
-.batch tr.win td { background: #FFF3F2; }
+.batch tr.win td { background: #F4F4F4; }
 .batch tr.win td:first-child { box-shadow: inset 4px 0 0 var(--red); }
 
 /* offer cards */

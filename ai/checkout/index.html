@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checkout | GBN AI</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#E8352B">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Cpath d='M14 16h9l9 26 9-26h9L37 50h-10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@
   .upsell li { display: flex; gap: 9px; }
   .upsell li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; border-radius: 5px; background: var(--red) center / 9px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.2l3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"); }
 
-  .deadline { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #FFF3F2; border: 1px solid #F6C9C5; font-size: 15px; line-height: 1.45; }
+  .deadline { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #F4F4F4; border: 1px solid #E6E6E6; font-size: 15px; line-height: 1.45; }
   .deadline b { color: var(--red); }
 
   /* savings chart, right next to the button */
@@ -113,6 +113,11 @@
   .sheet.dark li::before { content: ""; flex: none; width: 17px; height: 17px; margin-top: 2px; border-radius: 5px; background: var(--red) center / 9px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.2l3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"); }
   .sheet.dark .soon { margin: 0 0 14px; font-size: 14px; color: #D4D4D4; }
   .sheet.dark .soon b { color: #fff; }
+  /* Black and white preview: inside the black boxes, marks and tags flip to gray/white so they still show. */
+  .upsell li::before, .sheet.dark li::before { background-color: #6B6B6B; }
+  .upsell .off, .sheet.dark .off { background: #fff; color: #0A0A0A; }
+  .sheet.dark .btn-red { background: #fff; border-color: #fff; color: #0A0A0A; }
+  @media (hover: hover) { .sheet.dark .btn-red:hover { background: #E6E6E6; border-color: #E6E6E6; } }
   body.locked { overflow: hidden; }
 
   @media (max-width: 900px) {

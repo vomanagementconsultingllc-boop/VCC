@@ -4,7 +4,7 @@
 // from, and a random id per browser so visitors can be counted once.
 //
 // The page script (ai/track.js) posts small events here:
-//   view   a page was opened                    (p = ai | checkout)
+//   view   a page was opened                    (p = ai | how | checkout)
 //   time   seconds the page was on screen       (n), one per page view (id)
 //   play   tapped "sound" or the video arrows   (x = sound | next | prev)
 //   buy    clicked a buy button on /ai          (x = editor | outreach | ...)
@@ -17,7 +17,7 @@
 import { getStore } from '../lib/netlify-blobs.mjs';
 
 const EVENTS = new Set(['view', 'time', 'play', 'buy', 'pay']);
-const PAGES = new Set(['ai', 'checkout']);
+const PAGES = new Set(['ai', 'how', 'checkout']); // how = page 2 of the two-page flow (Dec 12)
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|pingdom|curl|wget|python|node-fetch|go-http|axios/i;
 
 // Only plain characters go into keys.
@@ -29,6 +29,8 @@ const etDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_Y
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response('POST only', { status: 405 });
+  // Only the live site counts: preview links (deploy-preview-…netlify.app) share this store.
+  if (!/(^|\.)vocreativeco\.com$/.test(new URL(req.url).hostname)) return new Response(null, { status: 204 });
   if (BOTS.test(req.headers.get('user-agent') || '')) return new Response(null, { status: 204 });
 
   let d;

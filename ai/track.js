@@ -1,4 +1,4 @@
-// Simple, private tracking for /ai and /ai/checkout (Nathan, Dec 11, 2026).
+// Simple, private tracking for /ai, /ai/how and /ai/checkout (Nathan, Dec 11, 2026).
 // Sends small events to /api/t (netlify/functions/t.mjs), which saves them on
 // this site's own Netlify storage. No cookies; no names, emails or IPs. A random
 // id in this browser lets the stats count each visitor once.
@@ -6,8 +6,9 @@
 (function () {
   'use strict';
   var ENDPOINT = '/api/t';
-  var page = /^\/ai\/checkout/.test(location.pathname) ? 'checkout' : 'ai';
+  var page = /^\/ai\/checkout/.test(location.pathname) ? 'checkout' : /^\/ai\/how/.test(location.pathname) ? 'how' : 'ai';
   var GBN_LINKS = ['6oU3cxgAV2Ry2Dbg2Y9fW0Q', 'fZucN73O91Nu1z75ok9fW0I']; // the $179 GBN AI links
+  var GBN_97 = '14A5kF1G1eAggu1dUQ9fW1p'; // the $97 everything link (Dec 12)
 
   var rand = function () { return Math.random().toString(36).slice(2, 12); };
   var get = function (store, k) { try { return window[store].getItem(k); } catch (e) { return null; } };
@@ -37,7 +38,7 @@
   }
   var q = new URLSearchParams(location.search);
   var src = (q.get('src') || q.get('utm_source') || '').toLowerCase();
-  if (!src && page === 'checkout') src = get('sessionStorage', 'gbn_src') || '';
+  if (!src && page !== 'ai') src = get('sessionStorage', 'gbn_src') || '';
   if (!src) src = fromReferrer();
   src = src.replace(/[^a-z0-9._-]/g, '').slice(0, 30) || 'direct';
   if (page === 'ai') put('sessionStorage', 'gbn_src', src);
@@ -85,6 +86,10 @@
     var a = t.closest('a[href]');
     if (!a || ev.defaultPrevented) return;
     var href = a.getAttribute('href') || '';
+    if (page === 'ai' && /\/ai\/how\//.test(href)) { // "See how I did it": page 1 -> page 2 (Dec 12)
+      flushTime();
+      return send('buy', { x: 'how' });
+    }
     if (page === 'ai' && /(^|\/)checkout\//.test(href)) {
       var pick = 'editor';
       try { pick = new URL(a.href).searchParams.get('pick') || 'editor'; } catch (e) { /* keep editor */ }
@@ -95,7 +100,7 @@
       var isGbn = GBN_LINKS.some(function (id) { return href.indexOf(id) >= 0; });
       var m = (a.textContent || '').replace(/,/g, '').match(/\$(\d+)/);
       flushTime();
-      return send('pay', { x: isGbn ? 'gbn-179' : 'cart-' + (m ? m[1] : '0') });
+      return send('pay', { x: href.indexOf(GBN_97) >= 0 ? 'gbn-97' : isGbn ? 'gbn-179' : 'cart-' + (m ? m[1] : '0') });
     }
   });
 })();
