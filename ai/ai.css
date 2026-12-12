@@ -160,3 +160,79 @@
 .buybox .per-day .unit { font-size: 20px; font-weight: 800; }
 .buybox .total { margin: 6px 0 0; font-size: 17px; font-weight: 700; }
 .buybox .total + .after { display: block; margin-top: 2px; }
+
+/* Colorful version (Nathan, Dec 12: "Make it colorful"). Color blocks behind sections,
+   an emoji badge where each section starts, stickers on the screenshots. Black text,
+   borders and buttons stay, so it still reads clean. */
+:root {
+  --sky: #DCEEFF; --mint: #D2F5E0; --lilac: #EAE2FF; --peach: #FFE3D3; --cream: #FFF6CF;
+  --yellow: #FFDF5D; --pink: #FFC2DC; --green: #34D399;
+}
+main section { border-top: 0; position: relative; }
+.blk-sky { background: var(--sky); }
+.blk-mint { background: var(--mint); }
+.blk-lilac { background: var(--lilac); }
+.blk-peach { background: var(--peach); }
+.blk-cream { background: var(--cream); }
+section[data-emoji] { padding-top: 70px; }
+section[data-emoji]::before {
+  content: attr(data-emoji); position: absolute; top: 0; left: 50%; z-index: 2;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  width: 58px; height: 58px; display: grid; place-items: center;
+  border: 2px solid var(--ink); border-radius: 50%; background: #fff;
+  font-size: 28px; line-height: 1; box-shadow: 3px 3px 0 var(--ink);
+}
+/* Page 1 top */
+.hero-bg { background: var(--sky); }
+.hero .pill, .how-top .pill { border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--ink); }
+.hero .pill::before, .how-top .pill::before { display: none; }
+.hl { padding: 0 .08em; background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.how-top { background: var(--sky); padding-bottom: 40px; }
+/* Buttons: black, with a green block shadow */
+.btn-red { box-shadow: 5px 5px 0 var(--green); transition: transform .12s, box-shadow .12s, background-color .2s; }
+@media (hover: hover) { .btn-red:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--green); } }
+.btn-red:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--green); }
+/* Cards */
+.does div { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.does div:nth-child(1) { background: var(--yellow); }
+.does div:nth-child(2) { background: var(--sky); }
+.does div:nth-child(3) { background: var(--pink); }
+.does div:nth-child(4) { background: var(--mint); }
+.does div:nth-child(5) { background: var(--lilac); }
+.does p { color: #2B2B2B; }
+.does .ico { display: block; margin-bottom: 8px; font-size: 30px; line-height: 1; }
+.side { background: #fff; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.side.slop { background: #F4F4F4; }
+.refs li { border: 2px solid var(--ink); }
+.refs li:nth-child(6n+1) { background: var(--yellow); } .refs li:nth-child(6n+2) { background: var(--sky); }
+.refs li:nth-child(6n+3) { background: var(--pink); } .refs li:nth-child(6n+4) { background: var(--mint); }
+.refs li:nth-child(6n+5) { background: var(--lilac); } .refs li:nth-child(6n+6) { background: var(--peach); }
+.refs li { color: #2B2B2B; }
+.stats div { background: #fff; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.results-stats div:nth-child(1) { background: var(--yellow); }
+.results-stats div:nth-child(2) { background: var(--pink); }
+/* Stickers on the screenshots */
+.wall figure, .near-grid figure { position: relative; }
+.stk {
+  position: absolute; right: 8px; bottom: 10px; z-index: 1;
+  padding: 6px 11px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--yellow); color: var(--ink);
+  font-size: 14px; font-weight: 800; white-space: nowrap;
+  transform: rotate(var(--r, -4deg)); box-shadow: 2px 2px 0 var(--ink);
+}
+.stk.c2 { background: var(--pink); } .stk.c3 { background: var(--mint); } .stk.c4 { background: var(--sky); } .stk.c5 { background: var(--lilac); }
+@media (max-width: 720px) { .stk { font-size: 12px; padding: 5px 9px; right: 6px; bottom: 8px; } }
+/* $97 box */
+.buybox { background: var(--cream); box-shadow: 6px 6px 0 var(--ink); }
+.buybox .per-day .big { padding: 0 .06em; background: linear-gradient(transparent 60%, var(--yellow) 60%, var(--yellow) 92%, transparent 92%); }
+.faq details { background: #fff; border: 2px solid var(--ink); }
+.vid { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.slides { border: 2px solid var(--ink); }
+.dms img { border: 2px solid var(--ink); }
+.wall img { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.near-grid img { border: 2px solid var(--ink); }
+.hero .pill, .how-top .pill { letter-spacing: .05em; white-space: nowrap; }
+@media (max-width: 400px) { .hero .pill, .how-top .pill { padding: 7px 11px; font-size: 11px; letter-spacing: .03em; } }
+/* Stickers sit on the bottom edge, so they cover less of each screenshot. */
+.wall figure { margin-bottom: 26px; }
+.wall .stk { bottom: -14px; }
