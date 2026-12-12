@@ -30,6 +30,35 @@
     });
   }
 
+  // Motion (Dec 12): cards rise into place one after another as they come on screen, and the
+  // stickers on the screenshots pop on. Anything already scrolled past shows at once, so a fast
+  // flick never leaves a card hidden. Skipped for people who turn motion off.
+  if (!still && window.requestAnimationFrame) {
+    var pending = [];
+    ['.does > div', '.versus > .side', '.refs > li', '.stats > div', '.wall > figure', '.formats > figure'].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        el.classList.add('reveal');
+        el.style.setProperty('--d', (i % 4) * 90 + 'ms');
+        pending.push(el);
+      });
+    });
+    document.documentElement.classList.add('js');
+    var queued = false;
+    var check = function () {
+      queued = false;
+      var line = window.innerHeight * 0.9;
+      pending = pending.filter(function (el) {
+        if (el.getBoundingClientRect().top < line) { el.classList.add('in'); return false; }
+        return true;
+      });
+      if (!pending.length) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
+    };
+    var onScroll = function () { if (!queued) { queued = true; window.requestAnimationFrame(check); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
+  }
+
   // Video slider: one video at a time, arrows to move, tap for sound.
   var slider = document.getElementById('slider');
   if (slider) {
