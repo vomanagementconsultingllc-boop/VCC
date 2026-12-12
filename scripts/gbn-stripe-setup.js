@@ -77,6 +77,9 @@ const isSolo = (cart) => cart[0].endsWith('@97'); // starts with another system 
 // with $197 add-ons. Add-ons keep the checkout page's order.
 const ADDON_ORDER = ['editor', 'researcher', 'social', 'outreach'];
 const hourItem = (k) => (k === 'editor' ? 'editor@69' : k);
+// Dec 12 (Nathan): one offer, everything (GBN AI, all 4 systems) for $97 as the launch
+// price. "full@97" is that cart; it's made with the "bases" command too.
+CARTS.push(['full@97']);
 for (const b of ['researcher', 'social', 'outreach']) {
   const others = ADDON_ORDER.filter((k) => k !== b);
   const subsets = [[]];
@@ -100,6 +103,10 @@ const money = (n) => `$${n.toLocaleString('en-US')}`;
 
 // Savings = what they'd pay instead, minus what they pay us.
 function savingsText(cart) {
+  if (cart[0] === 'full@97') {
+    const editor = EDITOR_PER_VIDEO * DAYS;
+    return `Everything: all 4 AI systems plus the studio agent that runs them together. A quality editor charges ${money(EDITOR_PER_VIDEO)} a video (${money(editor)} to post every day for ${DAYS} days), and a social media manager costs ${money(SMM_30_DAYS)}. You pay $97 once, so you save ${money(editor + SMM_30_DAYS - 97)} in the first ${DAYS} days. Launch price until Dec 30, then $194. All sales are final, no refunds. Needs your own paid Claude plan.`;
+  }
   if (isSolo(cart)) {
     const names = cart.map((k) => TIERS[base(k)].name);
     const what = names.length === 1 ? `${names[0]} on its own`
@@ -184,6 +191,9 @@ async function setup(onlySolo = false) {
     if (t.addon) {
       priceOf[`${key}@69`] = (await findOrCreatePrice(product, key, t.addon, `${t.name} ($${t.addon / 100}, add-on)`)).id;
       out.products[key].addon = { price: priceOf[`${key}@69`], amount: t.addon / 100 };
+    }
+    if (key === 'full') { // the $97 everything offer (Dec 12)
+      priceOf['full@97'] = (await findOrCreatePrice(product, key, SOLO_PRICE, `${t.name} ($97, everything)`)).id;
     }
     if (t.regular) {
       priceOf[`${key}@197`] = (await findOrCreatePrice(product, key, t.regular, `${t.name} ($${t.regular / 100}, regular)`)).id;
