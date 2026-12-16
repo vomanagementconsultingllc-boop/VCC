@@ -161,70 +161,85 @@
 .buybox .total { margin: 6px 0 0; font-size: 17px; font-weight: 700; }
 .buybox .total + .after { display: block; margin-top: 2px; }
 
-/* Color (Nathan, Dec 12): "Too colorful... Just choose 3 colors. And the emoji are amazing.
-   Add some motion to the cards." Black and white stay the base (text, borders, buttons);
-   the only 3 colors are yellow, light blue and green, each with one light tint for blocks. */
+/* Colors (Nathan, Dec 16): the same colors as the GBN Studio client portal
+   (vocreativeco-app.netlify.app), taken from its stylesheet: a soft lavender-gray page with
+   peach, blue, lilac and mint glows, white frosted cards, and near-black ink for text and
+   buttons. The emoji, layout and motion stay as they were. */
 :root {
-  --yellow: #FFDA4D; --blue: #BFE0FF; --green: #34C77B;
-  --yellow-tint: #FFF6D1; --blue-tint: #E6F2FF; --green-tint: #DDF6E8;
+  --ink: #1d1b22; --ink-2: #4b4855; --muted: #6f6b78;
+  --line: #1d1b2217; --soft: #1d1b2212; --red: #1d1b22;
+  --night: #f3f1f7; --surface: #ffffff9e;
+  --peach: #ffd6c4; --blue: #cddcff; --lilac: #ded4ff; --mint: #d0f1e5;
+  --success: #16734a;
+  --shadow-soft: inset 0 1px 0 #fffffff2, 0 1px 2px #1e1e3c0a, 0 14px 34px -16px #28285a38;
+  --shadow-float: 0 12px 40px -14px #28285a4d, inset 0 1px 0 #fffffff2, inset 0 -1px 0 #fff6;
 }
-main section { border-top: 0; position: relative; }
-.blk-blue { background: var(--blue-tint); }
-.blk-green { background: var(--green-tint); }
-.blk-yellow { background: var(--yellow-tint); }
+html { background: var(--night); }
+body {
+  background:
+    radial-gradient(60% 45% at 8% 0%, #ffd6c4bf, transparent 70%),
+    radial-gradient(55% 40% at 100% 8%, #cddcffd9, transparent 70%),
+    radial-gradient(60% 50% at 85% 100%, #ded4ffb3, transparent 70%),
+    radial-gradient(50% 40% at 0% 85%, #d0f1e5b3, transparent 70%),
+    var(--night);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+footer { background: transparent; }
+main section { border-top: 0; position: relative; background: transparent; }
 section[data-emoji] { padding-top: 70px; }
 section[data-emoji]::before {
   content: attr(data-emoji); position: absolute; top: 0; left: 50%; z-index: 2;
   transform: translate(-50%, -50%) rotate(-6deg);
   width: 58px; height: 58px; display: grid; place-items: center;
-  border: 2px solid var(--ink); border-radius: 50%; background: #fff;
-  font-size: 28px; line-height: 1; box-shadow: 3px 3px 0 var(--ink);
+  border: 1px solid #fffc; border-radius: 50%; background: #ffffffd9;
+  font-size: 28px; line-height: 1; box-shadow: var(--shadow-float);
 }
-/* Tops of both pages */
-.hero-bg, .how-top { background: var(--blue-tint); }
-.how-top { padding-bottom: 44px; }
-.hero .pill, .how-top .pill { border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); letter-spacing: .05em; white-space: nowrap; transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--ink); }
+/* Frosted white cards, like the portal's panels */
+.glassy, .does div, .side, .refs li, .stats div, .faq details, .buybox {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid #fffc; box-shadow: var(--shadow-soft);
+}
+.does div, .side, .buybox { border-radius: 24px; }
+.does p, .refs li { color: var(--ink-2); }
+.does .ico { display: block; margin-bottom: 8px; font-size: 30px; line-height: 1; }
+.side.slop { background: #ffffff66; }
+.side.mine { border: 1px solid #fffc; box-shadow: var(--shadow-float); }
+.side.slop li::before { background: var(--soft); color: var(--muted); }
+.vs tr.you td { background: var(--soft); }
+.buybox { box-shadow: var(--shadow-float); }
+.buybox ul.all li::before { background-color: var(--ink); }
+/* Tops of both pages: the glows show through */
+.hero .pill, .how-top .pill { border: 1px solid #fffc; background: #ffffffb3; color: var(--ink); letter-spacing: .05em; white-space: nowrap; box-shadow: var(--shadow-soft); }
 .hero .pill::before, .how-top .pill::before { display: none; }
 @media (max-width: 400px) { .hero .pill, .how-top .pill { padding: 7px 11px; font-size: 11px; letter-spacing: .03em; } }
-.hl { padding: 0 .08em; background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-/* Buttons: black, with a green block shadow */
-.btn-red { box-shadow: 5px 5px 0 var(--green); transition: transform .15s ease, box-shadow .15s ease, background-color .2s; }
-@media (hover: hover) { .btn-red:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--green); } }
-.btn-red:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--green); }
-/* Cards: white or one of the 3 colors, black border, block shadow */
-.does div, .side, .refs li, .stats div, .faq details { border: 2px solid var(--ink); }
-.does div, .side, .stats div { box-shadow: 4px 4px 0 var(--ink); }
-.does div:nth-child(3n+1), .refs li:nth-child(3n+1) { background: var(--yellow); }
-.does div:nth-child(3n+2), .refs li:nth-child(3n+2) { background: var(--blue); }
-.does div:nth-child(3n+3), .refs li:nth-child(3n+3) { background: var(--green-tint); }
-.does p, .refs li { color: #2B2B2B; }
-.does .ico { display: block; margin-bottom: 8px; font-size: 30px; line-height: 1; }
-.side { background: #fff; }
-.side.slop { background: #F4F4F4; }
-.stats div { background: #fff; }
-.results-stats div:nth-child(1) { background: var(--yellow); }
-.results-stats div:nth-child(2) { background: var(--blue); }
-.faq details { background: #fff; }
-/* Stickers on the screenshots: they sit on the bottom edge, so they cover less */
+.how-top { padding-bottom: 44px; }
+.hl { padding: 0 .08em; background: linear-gradient(transparent 58%, var(--lilac) 58%, var(--lilac) 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Buttons: ink, like the portal's main buttons */
+.btn-red { background: var(--ink); border-color: var(--ink); box-shadow: 0 12px 28px -12px #1d1b2299; transition: transform .15s ease, box-shadow .15s ease, background-color .2s; }
+@media (hover: hover) { .btn-red:hover { background: #000; border-color: #000; transform: translateY(-2px); box-shadow: 0 16px 32px -12px #1d1b22b3; } }
+.btn-red:active { transform: translateY(1px); box-shadow: 0 6px 16px -10px #1d1b2299; }
+/* Stickers on the screenshots, in the portal's four glow colors */
 .wall figure { position: relative; margin-bottom: 26px; }
 .stk {
   position: absolute; right: 8px; bottom: -14px; z-index: 1;
-  padding: 6px 11px; border: 2px solid var(--ink); border-radius: 999px;
-  background: var(--yellow); color: var(--ink);
+  padding: 6px 12px; border: 1px solid #fffc; border-radius: 999px;
+  background: var(--peach); color: var(--ink);
   font-size: 14px; font-weight: 800; white-space: nowrap;
-  transform: rotate(var(--r, -4deg)); box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(var(--r, -4deg)); box-shadow: var(--shadow-float);
 }
-.stk.c2 { background: var(--blue); } .stk.c3 { background: var(--green); }
-@media (max-width: 720px) { .stk { font-size: 12px; padding: 5px 9px; right: 6px; } }
-/* $97 card */
-.buybox { background: #fff; box-shadow: 6px 6px 0 var(--ink); }
-.buybox .per-day .big { padding: 0 .06em; background: linear-gradient(transparent 60%, var(--yellow) 60%, var(--yellow) 92%, transparent 92%); }
-.buy-top { padding-top: 0; background: var(--blue-tint); }
+.stk.c2 { background: var(--blue); } .stk.c3 { background: var(--mint); } .stk.c4 { background: var(--lilac); }
+@media (max-width: 720px) { .stk { font-size: 12px; padding: 5px 10px; right: 6px; } }
+.results-stats div:nth-child(1) { background: #ffd6c4b3; }
+.results-stats div:nth-child(2) { background: #cddcffb3; }
+.buybox .per-day .big { padding: 0 .06em; background: linear-gradient(transparent 60%, var(--lilac) 60%, var(--lilac) 92%, transparent 92%); }
+.buy-top { padding-top: 0; }
 .buy-top .buybox { margin-top: 4px; }
-.vid { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
-.slides { border: 2px solid var(--ink); }
-.dms img, .near-grid img { border: 2px solid var(--ink); }
-.wall img { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.vid { border: 1px solid #fffc; border-radius: 24px; box-shadow: var(--shadow-float); }
+.slides { box-shadow: var(--shadow-float); }
+.dms img, .near-grid img { border: 1px solid #fffc; box-shadow: var(--shadow-soft); }
+.wall img { border: 1px solid #fffc; box-shadow: var(--shadow-soft); }
 
 /* Motion on the cards. They rise into place as they scroll into view (one after another),
    lift on hover and press down on tap. Only transform and opacity move, so it stays smooth
@@ -237,10 +252,10 @@ section[data-emoji]::before {
 /* Hover and tap use the separate "translate" property, so they add to the rise-in instead of fighting it. */
 .does div, .side, .refs li, .stats div { transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .2, 1), translate .18s ease, box-shadow .18s ease; transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms; }
 @media (hover: hover) {
-  .does div:hover, .side:hover, .stats div:hover { translate: -3px -3px; box-shadow: 7px 7px 0 var(--ink); }
-  .refs li:hover { translate: -2px -2px; }
+  .does div:hover, .side:hover, .stats div:hover { translate: 0 -4px; box-shadow: var(--shadow-float); }
+  .refs li:hover { translate: 0 -2px; }
 }
-.does div:active, .side:active, .stats div:active { translate: 2px 2px; box-shadow: 2px 2px 0 var(--ink); }
+.does div:active, .side:active, .stats div:active { translate: 0 2px; }
 .does .ico { transform-origin: 50% 80%; }
 .does div.in .ico { animation: wave 1.2s ease .5s 1; }
 @keyframes wave { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
