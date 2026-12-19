@@ -1,4 +1,5 @@
-// Simple, private tracking for /ai, /ai/how and /ai/checkout (Nathan, Dec 11, 2026).
+// Simple, private tracking for /ai and /ai/checkout (Nathan, Dec 11, 2026).
+// Dec 19: /ai is one long page again (/ai/how now redirects to it).
 // Sends small events to /api/t (netlify/functions/t.mjs), which saves them on
 // this site's own Netlify storage. No cookies; no names, emails or IPs. A random
 // id in this browser lets the stats count each visitor once.
@@ -9,6 +10,7 @@
   var page = /^\/ai\/checkout/.test(location.pathname) ? 'checkout' : /^\/ai\/how/.test(location.pathname) ? 'how' : 'ai';
   var GBN_LINKS = ['6oU3cxgAV2Ry2Dbg2Y9fW0Q', 'fZucN73O91Nu1z75ok9fW0I']; // the $179 GBN AI links
   var GBN_97 = '14A5kF1G1eAggu1dUQ9fW1p'; // the $97 everything link (Dec 12)
+  var GBN_197 = '9B67sNckFcs8dhP9EA9fW1q'; // the $197 everything link (Dec 19)
 
   var rand = function () { return Math.random().toString(36).slice(2, 12); };
   var get = function (store, k) { try { return window[store].getItem(k); } catch (e) { return null; } };
@@ -100,7 +102,18 @@
       var isGbn = GBN_LINKS.some(function (id) { return href.indexOf(id) >= 0; });
       var m = (a.textContent || '').replace(/,/g, '').match(/\$(\d+)/);
       flushTime();
-      return send('pay', { x: href.indexOf(GBN_97) >= 0 ? 'gbn-97' : isGbn ? 'gbn-179' : 'cart-' + (m ? m[1] : '0') });
+      return send('pay', { x: href.indexOf(GBN_197) >= 0 ? 'gbn-197' : href.indexOf(GBN_97) >= 0 ? 'gbn-97' : isGbn ? 'gbn-179' : 'cart-' + (m ? m[1] : '0') });
     }
   });
+
+  // Dec 19: count who scrolls far enough to see the buy card with the price (once per view).
+  var buyCard = page === 'ai' && document.getElementById('buy');
+  if (buyCard && 'IntersectionObserver' in window) {
+    var seenIO = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      seenIO.disconnect();
+      send('seen', { x: 'price' });
+    }, { threshold: 0.3 });
+    seenIO.observe(buyCard);
+  }
 })();

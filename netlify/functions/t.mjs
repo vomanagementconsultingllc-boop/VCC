@@ -16,7 +16,7 @@
 
 import { getStore } from '../lib/netlify-blobs.mjs';
 
-const EVENTS = new Set(['view', 'time', 'play', 'buy', 'pay']);
+const EVENTS = new Set(['view', 'time', 'play', 'buy', 'pay', 'seen']); // seen = scrolled to the buy card (Dec 19)
 const PAGES = new Set(['ai', 'how', 'checkout']); // how = page 2 of the two-page flow (Dec 12)
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|pingdom|curl|wget|python|node-fetch|go-http|axios/i;
 
