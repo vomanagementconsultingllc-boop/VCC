@@ -1,41 +1,84 @@
-// Shared script for /ai/ (page 1) and /ai/how/ (page 2). Moved out of ai/index.html, Dec 12.
-// Every part checks that its element is on the page first.
+// Script for the /ai/ landing page (Dec 19: one long page). Every part checks that its
+// element is on the page first.
 (function () {
   'use strict';
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Keep ?src=... (where the visit came from) on the way to page 2 and on to Stripe,
-  // so each sale shows where it came from.
+  // Where the visit came from (?src=ig and so on) goes on to Stripe with the order.
   var q = new URLSearchParams(location.search);
   var src = (q.get('src') || q.get('utm_source') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
-  if (src) document.querySelectorAll('a[data-next]').forEach(function (a) {
-    a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'src=' + src;
-  });
 
-  // One offer: everything for $97, straight to Stripe's own payment page (Link, Apple Pay
-  // and Google Pay show there). Cart "full@97" from scripts/gbn-stripe-setup.js (Dec 12).
-  // Without this script the buttons still jump to the $97 box.
-  var CHECKOUT = 'https://buy.stripe.com/14A5kF1G1eAggu1dUQ9fW1p';
+  // One offer: everything for $197 until Dec 31, then $597. Straight to Stripe's own payment
+  // page (Link, Apple Pay and Google Pay show there). Cart "full@197" from
+  // scripts/gbn-stripe-setup.js. Without this script the buttons jump to the buy card.
+  var CHECKOUT = 'https://buy.stripe.com/9B67sNckFcs8dhP9EA9fW1q';
   if (CHECKOUT) document.querySelectorAll('a[data-buy]').forEach(function (a) {
     a.href = CHECKOUT + (src ? '?client_reference_id=' + encodeURIComponent(src) : '');
   });
 
-  // Scrolling strip: copy the clips once so the loop is seamless.
+  // Countdown to the end of the $197 price (Dec 31, midnight Eastern).
+  var DEADLINE = Date.parse('2027-01-01T05:00:00Z');
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var cds = document.querySelectorAll('[data-cd]');
+  var lines = document.querySelectorAll('[data-cd-line]');
+  var tick = function () {
+    var ms = Math.max(0, DEADLINE - Date.now());
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    cds.forEach(function (c) {
+      c.querySelector('[data-d]').textContent = pad(d); c.querySelector('[data-h]').textContent = pad(h);
+      c.querySelector('[data-m]').textContent = pad(m); c.querySelector('[data-s]').textContent = pad(s);
+    });
+    lines.forEach(function (l) { l.textContent = 'Ends in ' + d + 'd ' + h + 'h ' + m + 'm ' + pad(s) + 's'; });
+  };
+  if (cds.length || lines.length) { tick(); setInterval(tick, 1000); }
+
+  // Strip of edits at the top: copy the clips once so the loop is seamless.
   var track = document.querySelector('#reels .track');
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (track && !still) {
     Array.prototype.slice.call(track.children).forEach(function (f) {
       var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
     });
   }
 
-  // Motion (Dec 12): cards rise into place one after another as they come on screen, and the
-  // stickers on the screenshots pop on. Anything already scrolled past shows at once, so a fast
-  // flick never leaves a card hidden. Skipped for people who turn motion off.
+  // Videos play only while they are on screen.
+  var vids = document.querySelectorAll('video');
+  vids.forEach(function (v) { v.muted = true; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { rootMargin: '200px' });
+    vids.forEach(function (v) { io.observe(v); });
+  } else {
+    vids.forEach(function (v) { v.autoplay = true; v.preload = 'auto'; });
+  }
+
+  // The bar with the price and countdown shows once the first buy button is off screen
+  // (and hides again over the buy card, which has its own button).
+  var bar = document.getElementById('bar');
+  var heroBtn = document.querySelector('.hero a[data-buy]');
+  var buyCard = document.getElementById('buy');
+  if (bar && heroBtn && 'IntersectionObserver' in window) {
+    var heroGone = false, atBuy = false;
+    var setBar = function () {
+      var on = heroGone && !atBuy;
+      bar.classList.toggle('on', on);
+      bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      bar.querySelector('a').tabIndex = on ? 0 : -1;
+    };
+    new IntersectionObserver(function (en) { heroGone = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; setBar(); }).observe(heroBtn);
+    if (buyCard) new IntersectionObserver(function (en) { atBuy = en[0].isIntersecting; setBar(); }, { threshold: 0.25 }).observe(buyCard);
+  }
+
+  // Motion: cards rise into place one after another as they come on screen. Anything already
+  // scrolled past shows at once, so a fast flick never leaves a card hidden.
   if (!still && window.requestAnimationFrame) {
     var pending = [];
-    ['.does > div', '.versus > .side', '.refs > li', '.stats > div', '.wall > figure', '.formats > figure'].forEach(function (sel) {
+    ['.duo > .duo-card', '.fmts > .fmt', '.team > .tm', '.nums > div', '.stats > div', '.wall > figure', '.costs > .cost', '.gets > .gt', '.steps > .stp', '.apps'].forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el, i) {
         el.classList.add('reveal');
         el.style.setProperty('--d', (i % 4) * 90 + 'ms');
@@ -59,93 +102,28 @@
     check();
   }
 
-  // Video slider: one video at a time, arrows to move, tap for sound.
-  var slider = document.getElementById('slider');
-  if (slider) {
-    var slides = slider.querySelectorAll('.slide');
-    var cur = 0;
-    var title = document.getElementById('slide-title');
-    var count = document.getElementById('slide-count');
-    var show = function (n) {
-      var old = slides[cur].querySelector('video');
-      if (old) { old.pause(); old.muted = true; var b = slides[cur].querySelector('.sound'); if (b) b.hidden = false; }
-      slides[cur].classList.remove('is-on');
-      cur = (n + slides.length) % slides.length;
-      slides[cur].classList.add('is-on');
-      title.textContent = slides[cur].getAttribute('data-title');
-      count.textContent = (cur + 1) + ' / ' + slides.length;
-      var v = slides[cur].querySelector('video');
-      if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    };
-    slider.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });
-    slider.querySelector('.next').addEventListener('click', function () { show(cur + 1); });
-    slider.querySelectorAll('.sound').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.parentNode.querySelector('video');
-        v.muted = false; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {});
-        b.hidden = true;
+  // The 3 steps: each mockup plays its little scene on a loop once it's on screen.
+  // [data-t] = when (ms) that piece appears; [data-off] = when it goes away again.
+  var mocks = document.querySelectorAll('.mock');
+  if (mocks.length && !still && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-mock');
+    var play = function (m) {
+      var items = m.querySelectorAll('[data-t]');
+      items.forEach(function (el) { el.classList.remove('on', 'off'); });
+      items.forEach(function (el) {
+        setTimeout(function () { el.classList.add('on'); }, +el.getAttribute('data-t'));
+        if (el.hasAttribute('data-off')) setTimeout(function () { el.classList.add('off'); }, +el.getAttribute('data-off'));
       });
-    });
-  }
-
-  // Live countdown to the end of the launch price (Dec 30, midnight Eastern).
-  var DEADLINE = Date.parse('2026-12-31T05:00:00Z');
-  var clock = document.getElementById('clock');
-  var tick = function () {
-    var ms = DEADLINE - Date.now();
-    if (ms <= 0) { clock.hidden = true; return; }
-    var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-    clock.textContent = 'Price goes up in ' + d + 'd ' + h + 'h ' + m + 'm';
-    clock.hidden = false;
-  };
-  if (clock) { tick(); setInterval(tick, 30000); }
-
-  // Play the clips only while they are on screen (the slider plays only the one showing).
-  var vids = document.querySelectorAll('video:not(.slide video)');
-  vids.forEach(function (v) { v.muted = true; });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
+    };
+    var started = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else e.target.pause();
+        if (!e.isIntersecting) return;
+        var m = e.target;
+        started.unobserve(m);
+        play(m);
+        setInterval(function () { play(m); }, +m.getAttribute('data-cycle') || 7600);
       });
-    }, { rootMargin: '200px' });
-    vids.forEach(function (v) { io.observe(v); });
-    if (slider) {
-      new IntersectionObserver(function (entries) {
-        var v = slider.querySelector('.slide.is-on video');
-        if (!v) return;
-        if (entries[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
-      }).observe(slider);
-    }
-  } else {
-    vids.forEach(function (v) { v.autoplay = true; v.preload = 'auto'; });
-  }
-
-  // Landing video (YouTube): starts playing muted as soon as the page loads (browsers only
-  // allow muted autoplay) and loops. "Tap for sound" restarts it with sound.
-  var box = document.getElementById('vid');
-  var yt = box ? (box.getAttribute('data-youtube') || '').replace(/[^\w-]/g, '') : '';
-  if (yt) {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&mute=1&loop=1&playlist=' + yt +
-      '&playsinline=1&rel=0&modestbranding=1&controls=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-    f.title = 'How I did it: the AI behind my 1.5M views';
-    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
-    f.setAttribute('allowfullscreen', '');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'sound';
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Tap for sound';
-    var cmd = function (func, args) {
-      try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*'); } catch (e) { /* player not ready */ }
-    };
-    b.addEventListener('click', function () {
-      cmd('unMute'); cmd('setVolume', [100]); cmd('seekTo', [0, true]); cmd('playVideo');
-      b.remove();
-    });
-    box.appendChild(f);
-    box.appendChild(b);
-    box.hidden = false;
+    }, { threshold: 0.35 });
+    mocks.forEach(function (m) { started.observe(m); });
   }
 })();
