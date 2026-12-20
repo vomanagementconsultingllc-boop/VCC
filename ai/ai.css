@@ -176,8 +176,10 @@ section[data-emoji]::before {
 /* Forget the editing apps */
 .apps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px auto 20px; max-width: 560px; }
 .app { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: 14px; background: #ffffff80; border: 1px solid #fffc; font-size: 15px; font-weight: 800; color: var(--muted); }
-.app::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 2px; border-radius: 2px; background: #b8321c; transform: rotate(-6deg); transform-origin: left center; }
-.app .ic { width: 18px; height: 18px; opacity: .7; }
+.app .nm { position: relative; }
+.app .nm::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 2px; border-radius: 2px; background: #b8321c; transform: rotate(-5deg); transform-origin: left center; }
+.app img { width: 32px; height: 32px; border-radius: 22.5%; object-fit: cover; box-shadow: 0 2px 6px #1d1b2226; }
+.app:has(img[src*="capcut"]) img { border: 1px solid #1d1b2214; }
 .talk { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 18px; }
 .talk-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: #fff; box-shadow: var(--shadow-float); }
 .talk-ic .ic { width: 30px; height: 30px; color: #D97757; }
@@ -295,8 +297,8 @@ footer .legal { font-size: 12px; color: var(--muted); }
 .reveal { transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0ms); }
 .js .stk { opacity: 0; transform: rotate(var(--r, -4deg)) scale(.6); transition: opacity .35s ease .25s, transform .45s cubic-bezier(.3, 1.6, .5, 1) .25s; }
 .js .in .stk { opacity: 1; transform: rotate(var(--r, -4deg)) scale(1); }
-.js .apps .app::after { transform: rotate(-6deg) scaleX(0); transition: transform .5s ease .35s; }
-.js .apps.in .app::after { transform: rotate(-6deg) scaleX(1); }
+.js .apps .app .nm::after { transform: rotate(-5deg) scaleX(0); transition: transform .5s ease .35s; }
+.js .apps.in .app .nm::after { transform: rotate(-5deg) scaleX(1); }
 .tm.in .tm-e { animation: wave 1.2s ease .5s 1; }
 @keyframes wave { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
 .tm, .duo-card, .cost, .stp { transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .2, 1), translate .18s ease, box-shadow .18s ease; transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms, 0ms; }
@@ -305,7 +307,7 @@ footer .legal { font-size: 12px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .stk { opacity: 1; transform: none; transition: none; }
   .js .stk { transform: rotate(var(--r, -4deg)); }
-  .js .apps .app::after { transform: rotate(-6deg); }
+  .js .apps .app .nm::after { transform: rotate(-5deg); }
   .tm.in .tm-e { animation: none; }
   .tm:hover, .cost:hover, .tm:active, .cost:active { translate: none; }
   .bar { transition: none; }
