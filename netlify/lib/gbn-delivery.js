@@ -43,6 +43,7 @@ const PAYMENT_LINKS = {
   plink_1UekwjQQ9MdDPoinwPmz34xE: ['full'],
   plink_1Ui7OnQQ9MdDPoinYxOr9quF: ['full'], // replacement full link (Dec 2), old one above kept for past orders
   plink_1UlhguQQ9MdDPoinrTUa3ExM: ['full'], // $97 everything, the one offer (Dec 12)
+  plink_1UoG2oQQ9MdDPointZgGfA64: ['full'], // $197 everything, then $597 (Dec 19)
   // after the 1-hour window: add-ons at $197
   plink_1UelDTQQ9MdDPointH76IG6R: ['editor', 'researcher'],
   plink_1UelDUQQ9MdDPoinYVzbnJQ5: ['editor', 'social'],

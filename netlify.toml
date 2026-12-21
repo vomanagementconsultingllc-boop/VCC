@@ -124,3 +124,14 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# /ai is one long page again (Dec 19). Old links to page 2 land on it (?src= carries over).
+[[redirects]]
+  from = "/ai/how"
+  to = "/ai/"
+  status = 301
+
+[[redirects]]
+  from = "/ai/how/*"
+  to = "/ai/"
+  status = 301

@@ -56,6 +56,8 @@ function summarize(events) {
     payVisitors: uniq(pay),
     payGbn: pay.filter((r) => r.x === 'gbn-179').length,
     payGbn97: pay.filter((r) => r.x === 'gbn-97').length,
+    payGbn197: pay.filter((r) => r.x === 'gbn-197').length,
+    priceVisitors: uniq(events.filter((r) => r.e === 'seen' && r.x === 'price')),
     payBy: pay.reduce((m, r) => ((m[r.x] = (m[r.x] || 0) + 1), m), {}),
   };
 }
@@ -113,15 +115,17 @@ export default async (req) => {
     ${row('Stayed 30 seconds or more', (s) => `${s.stayed30} (${pct(s.stayed30, s.timed)})`)}
     ${row('Tapped "sound" on a video', (s) => `${s.soundTaps} (${people(s.soundVisitors)})`)}
     ${row('Tapped the video arrows', (s) => s.arrowTaps)}
-    ${row('Clicked the main button', (s) => `${s.buyClicks} (${people(s.buyVisitors)})`)}
-    ${row('Opened page 2 (or checkout)', (s) => s.checkoutVisitors)}
+    ${row('Scrolled to the price', (s) => s.priceVisitors)}
+    ${row('Tapped "See how I did it" (old 2-page version)', (s) => `${s.buyClicks} (${people(s.buyVisitors)})`)}
+    ${row('Opened page 2 (old 2-page version)', (s) => s.checkoutVisitors)}
     ${row('Clicked through to Stripe', (s) => `${s.payClicks} (${people(s.payVisitors)})`)}
+    ${row('&nbsp;&nbsp;of those, $197 for everything', (s) => s.payGbn197)}
     ${row('&nbsp;&nbsp;of those, $97 for everything', (s) => s.payGbn97)}
     ${row('&nbsp;&nbsp;of those, GBN AI ($179)', (s) => s.payGbn)}
   </table></div>`;
 
   // Funnel, last 7 days (people)
-  const steps = [['Visited /ai', sWeek.visitors], ['Clicked the main button', sWeek.buyVisitors], ['Opened page 2', sWeek.checkoutVisitors], ['Clicked through to Stripe', sWeek.payVisitors]];
+  const steps = [['Visited /ai', sWeek.visitors], ['Scrolled to the price', sWeek.priceVisitors], ['Clicked through to Stripe', sWeek.payVisitors]];
   const top = Math.max(1, steps[0][1]);
   const funnel = `<div class="funnel">${steps.map(([l, n]) => `<div><i style="width:${Math.max(1, (n / top) * 60)}%"></i><span><b>${n}</b> ${l}${l === 'Visited /ai' ? '' : ` (${pct(n, steps[0][1])})`}</span></div>`).join('')}</div>`;
 
@@ -137,7 +141,7 @@ export default async (req) => {
   const buyRows = Object.entries(sMonth.buyBy).sort((a, b) => b[1] - a[1]).map(([x, n]) => `<tr><td>${esc(BUY_NAMES[x] || x)}</td><td>${n}</td></tr>`).join('');
   const payRows = Object.entries(sMonth.payBy).sort((a, b) => b[1] - a[1]).map(([x, n]) => {
     const [kind, amt] = x.split('-');
-    return `<tr><td>${kind === 'gbn' ? (amt === '97' ? 'Everything, $97' : 'GBN AI, $179') : `Order of $${esc(amt)}`}</td><td>${n}</td></tr>`;
+    return `<tr><td>${kind === 'gbn' ? (amt === '197' ? 'Everything, $197' : amt === '97' ? 'Everything, $97' : 'GBN AI, $179') : `Order of $${esc(amt)}`}</td><td>${n}</td></tr>`;
   }).join('');
 
   // Daily, last 14 days
