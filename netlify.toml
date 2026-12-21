@@ -135,3 +135,14 @@
   from = "/ai/how/*"
   to = "/ai/"
   status = 301
+
+# The old /ai/checkout/ page is retired (Dec 21): /ai is one page with one $197 offer.
+[[redirects]]
+  from = "/ai/checkout"
+  to = "/ai/"
+  status = 301
+
+[[redirects]]
+  from = "/ai/checkout/*"
+  to = "/ai/"
+  status = 301
