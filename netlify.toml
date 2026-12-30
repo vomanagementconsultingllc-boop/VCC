@@ -82,6 +82,14 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# The free setup-prompt PDFs are linked from the prompts email; keep them out
+# of search results so the signup stays the way to get them.
+[[headers]]
+  for = "/studio/p/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # Media caches for a day (filenames are stable), then revalidates.
 [[headers]]
   for = "/*.mp4"
@@ -124,3 +132,25 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# /ai is one long page again (Dec 19). Old links to page 2 land on it (?src= carries over).
+[[redirects]]
+  from = "/ai/how"
+  to = "/ai/"
+  status = 301
+
+[[redirects]]
+  from = "/ai/how/*"
+  to = "/ai/"
+  status = 301
+
+# The old /ai/checkout/ page is retired (Dec 21): /ai is one page with one $197 offer.
+[[redirects]]
+  from = "/ai/checkout"
+  to = "/ai/"
+  status = 301
+
+[[redirects]]
+  from = "/ai/checkout/*"
+  to = "/ai/"
+  status = 301
