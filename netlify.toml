@@ -1,5 +1,13 @@
 [build]
   publish = "."
+  # This site publishes the repo root as-is, so anything in the repo that is
+  # not part of the website has to be dropped from the published copy, or it
+  # is served to anyone who guesses the address:
+  #   content-system/  source of a separate app (deployed on its own)
+  #   project/         design working files, raw uploads and pricing PDFs
+  #   chats/           a saved chat transcript
+  #   README.md        notes for whoever works on the repo
+  command = "rm -rf content-system project chats README.md"
 
 [[redirects]]
   from = "http://vocreativeco.netlify.app/*"
