@@ -319,3 +319,6 @@ html:not(.js-mock) .dots { display: none; }
 .faq summary::after { content: "+"; flex: none; font-size: 24px; font-weight: 700; line-height: 1; color: var(--ink-2); transition: transform .2s ease; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .bar:not(.on) .bar-in { box-shadow: none; }
+/* New Year special label above the countdown (Dec 31) */
+.ny { display: inline-block; margin: 0 0 12px; padding: 7px 15px; border-radius: 999px; border: 1px solid #fffc; background: #ffffffb3; box-shadow: var(--shadow-soft); font-size: 15px; font-weight: 800; }
+@media (max-width: 520px) { .cd-line .cd-t { display: none; } }
