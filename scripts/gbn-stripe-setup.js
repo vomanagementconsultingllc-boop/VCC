@@ -81,6 +81,7 @@ const hourItem = (k) => (k === 'editor' ? 'editor@69' : k);
 // price. "full@97" is that cart; it's made with the "bases" command too.
 CARTS.push(['full@97']);
 // Dec 19 (Nathan): the one offer goes to $197 until Dec 31, then $597, with a 14-day
+// (Dec 31: Nathan moved the rise to Jan 30, a New Year special.)
 // money-back guarantee. "full@197" is that cart; "bases" makes it too, switched off.
 CARTS.push(['full@197']);
 for (const b of ['researcher', 'social', 'outreach']) {
@@ -107,7 +108,7 @@ const money = (n) => `$${n.toLocaleString('en-US')}`;
 // Savings = what they'd pay instead, minus what they pay us.
 function savingsText(cart) {
   if (cart[0] === 'full@197') {
-    return 'Everything: all 4 AI systems plus the studio agent that runs them together. $197 once until Dec 31, then $597. 14-day money-back guarantee: set it up, edit a real video, and if it doesn\'t work for you, email nathan@vocreativeco.com within 14 days for a full refund. Needs your own paid Claude plan (Pro or Max).';
+    return 'Everything: all 4 AI systems plus the studio agent that runs them together. New Year special: $197 once until Jan 30, then $597. 14-day money-back guarantee: set it up, edit a real video, and if it doesn\'t work for you, email nathan@vocreativeco.com within 14 days for a full refund. Needs your own paid Claude plan (Pro or Max).';
   }
   if (cart[0] === 'full@97') {
     const editor = EDITOR_PER_VIDEO * DAYS;

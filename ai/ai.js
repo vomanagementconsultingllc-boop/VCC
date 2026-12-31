@@ -10,7 +10,7 @@
   var q = new URLSearchParams(location.search);
   var src = (q.get('src') || q.get('utm_source') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
 
-  // One offer: everything for $197 until Dec 31, then $597. Straight to Stripe's own payment
+  // One offer: everything for $197 until Jan 30 (New Year special, moved from Dec 31 on Dec 31), then $597. Straight to Stripe's own payment
   // page (Link, Apple Pay and Google Pay show there). Cart "full@197" from
   // scripts/gbn-stripe-setup.js. Without this script the buttons jump to the buy card.
   var CHECKOUT = 'https://buy.stripe.com/9B67sNckFcs8dhP9EA9fW1q';
@@ -18,8 +18,8 @@
     a.href = CHECKOUT + (src ? '?client_reference_id=' + encodeURIComponent(src) : '');
   });
 
-  // Countdown to the end of the $197 price (Dec 31, midnight Eastern).
-  var DEADLINE = Date.parse('2027-01-01T05:00:00Z');
+  // Countdown to the end of the $197 price (end of Jan 30, midnight Eastern).
+  var DEADLINE = Date.parse('2027-01-31T05:00:00Z');
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var cds = document.querySelectorAll('[data-cd]');
   var lines = document.querySelectorAll('[data-cd-line]');
@@ -30,7 +30,7 @@
       c.querySelector('[data-d]').textContent = pad(d); c.querySelector('[data-h]').textContent = pad(h);
       c.querySelector('[data-m]').textContent = pad(m); c.querySelector('[data-s]').textContent = pad(s);
     });
-    lines.forEach(function (l) { l.textContent = 'Ends in ' + d + 'd ' + h + 'h ' + m + 'm ' + pad(s) + 's'; });
+    lines.forEach(function (l) { l.innerHTML = '$197 until Jan 30<span class="cd-t"> · ' + d + 'd ' + h + 'h ' + m + 'm</span>'; });
   };
   if (cds.length || lines.length) { tick(); setInterval(tick, 1000); }
 
